@@ -1,0 +1,2685 @@
+\documentclass[11pt,reqno]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+  \begingroup
+  \def\mapdelimiter#1#2{%
+    \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \mapdelimiter{parenleft}{0028}\mapdelimiter{parenright}{0029}
+  \mapdelimiter{bracketleft}{005B}\mapdelimiter{bracketright}{005D}
+  \mapdelimiter{braceleft}{007B}\mapdelimiter{braceright}{007D}
+  \mapdelimiter{angbracketleft}{27E8}\mapdelimiter{angbracketright}{27E9}
+  \mapdelimiter{ceilingleft}{2308}\mapdelimiter{ceilingright}{2309}
+  \mapdelimiter{radical}{221A}
+  \pdfglyphtounicode{vextendsingle}{007C}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{uniondisplay}{22C3}
+  \endgroup
+\fi
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage[letterpaper,textwidth=6.17in,textheight=9.05in,centering,
+            headsep=15pt,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{26,68,98}
+\usepackage[colorlinks=true,citecolor=inkblue,linkcolor=inkblue,
+            urlcolor=inkblue,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\makeatletter
+\renewcommand{\@settitle}{\begin{center}\LARGE\bfseries\@title\par\end{center}}
+\renewcommand{\@setauthors}{\begin{center}\large\authors\par\end{center}}
+\makeatother
+\hypersetup{
+  pdftitle={Complete Ricci flow from three-manifolds with nonnegative Ricci curvature},
+  pdfauthor={Tseng},
+  pdfsubject={Geometric analysis and Ricci flow},
+  pdfkeywords={Ricci flow, nonnegative Ricci curvature, Ricci flow spacetime,
+               volume spectrum, obstacle problem}}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.35em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\diver}{div}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\M}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+
+\title[Complete Ricci flow in dimension three]{Complete Ricci flow from three-manifolds\\
+with nonnegative Ricci curvature}
+\author{Tseng}
+\date{}
+\subjclass[2020]{Primary 53E20, Secondary 53C21, 49Q05, 58J05}
+\keywords{Ricci flow, nonnegative Ricci curvature, volume spectrum,
+obstacle problem}
+\thanks{\textbf{AI Disclosure:} The author selected the problem. AI developed the proof and wrote the manuscript.}
+
+\begin{document}
+\begin{abstract}
+Every complete noncompact three-manifold with nonnegative Ricci curvature
+admits a short-time complete Ricci flow preserving nonnegative Ricci
+curvature. We assume neither an upper curvature bound nor uniform
+noncollapse. The key step is a rigidity theorem for Ricci flow spacetimes
+of spatial dimension three. If the spatial components along a worldline are
+complete and have nonnegative Ricci curvature, transport along the time
+field identifies them diffeomorphically. We exclude instantaneous
+compactification by bounding the rate of decrease of the widths in the
+volume spectrum. For noncompact components we compare Dirichlet minima with
+quadratic obstacles. On rescaling at infinity, the limiting worldline map
+is an isometry on the support of the surviving volume and locally constant
+off that support. Nonbranching of Ricci limits then rules out failure of
+surjectivity. Applying the rigidity theorem to Lai's generalized singular
+Ricci flow gives the existence result.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A smooth Ricci flow on a noncompact manifold can shorten curves that escape
+to infinity. Even when all points evolve for a common time, one must still
+show that every such curve retains infinite length. We establish this for
+the flow constructed by Lai from a complete
+three-manifold with nonnegative Ricci curvature.
+
+\begin{theorem}[Short-time existence and completeness]\label{thm:main}
+Let $(M^3,g_0)$ be a smooth, connected, complete, noncompact Riemannian
+manifold without boundary. If $\Ric_{g_0}\ge0$, there are $T\in(0,\infty]$
+and a smooth family of metrics $g(t)$ on $M$, $0\le t<T$, such that
+\[
+ g(0)=g_0,\qquad \partial_tg(t)=-2\Ric_{g(t)} .
+\]
+Each $(M,g(t))$ is complete and has nonnegative Ricci curvature. The flow
+can be chosen so that either $T=\infty$ or
+\[
+ \limsup_{t\uparrow T} R_{g(t)}(x)=\infty\qquad\text{for every }x\in M .
+\]
+\end{theorem}
+
+This proves Conjecture~1.1 of Chau and Martens \cite{CM} and, together with
+the classical compact case, Conjecture~2 of Topping \cite[\S7]{Top}. The
+latter problem goes back to the 1980s \cite[\S6]{PIC}. In dimension three
+the weak PIC1 condition is equivalent to $\Ric\ge0$, so this also settles
+the three-dimensional case of McLeod and Topping's existence conjecture
+\cite[Conjecture 1.1]{MT}, including the completeness required in
+\cite[Conjecture 6.3]{PIC}. We make no assertion of uniqueness.
+
+\subsection{The role of completeness}
+Shi \cite{Shi} established short-time existence for complete initial
+metrics of bounded curvature. In dimension three, B.-L.~Chen, G.~Xu and
+Z.~Zhang \cite[Theorem 1.2]{CXZ} showed that every smooth complete Ricci
+flow preserves nonnegative Ricci curvature, even without a curvature bound.
+For unbounded initial curvature, Cabezas-Rivas and Wilking \cite{CRW}
+obtained complete flows under nonnegative complex sectional curvature,
+which in dimension three amounts to nonnegative sectional curvature.
+Hochard \cite[Theorem 1.1]{Hoch} and Simon and Topping \cite[Theorem
+1.7]{ST} treated three-manifolds with a Ricci lower bound and a uniform
+positive lower bound on the volumes of unit balls. Lee and Topping
+\cite[Theorem 1.2]{LT} obtained a complete flow for noncompact initial
+metrics satisfying $\Ric\ge\varepsilon Rg\ge0$ for some $\varepsilon>0$.
+
+Building on the singular Ricci flows of Kleiner and Lott \cite{KL}, Lai
+\cite[Theorems 1.3 and 8.4]{Lai} constructed a smooth flow on the given
+manifold, with nonnegative Ricci curvature and a pointwise curvature
+blow-up alternative. The construction leaves open whether the resulting
+metrics are complete. Chau and Martens \cite[Theorems 1.1 and 1.2]{CM}
+proved completeness for Lai's flow under a lower volume growth condition
+allowing the volume ratio to decay. They also proved complete existence for
+compactly supported perturbations of metrics of nonnegative sectional
+curvature, assuming the perturbed metric has nonnegative Ricci curvature.
+
+The sign of the Ricci lower bound is essential. For each $\varepsilon>0$,
+Peachey \cite[Theorem 1.1]{Peach} constructed a complete metric on
+$\R\times\sph^2$ with curvature operator at least $-\varepsilon I$ and
+scalar curvature at least one from which no complete Ricci flow starts.
+
+\subsection{Rigidity of worldline transport}
+A Ricci flow spacetime \cite{KL,Lai} consists of a smooth manifold, a time
+submersion $\mathfrak t$ to an interval, a smooth vector field $\partial_t$
+with $\partial_t\mathfrak t=1$, and a smooth metric on $\ker d\mathfrak t$
+whose Lie derivative along $\partial_t$ equals $-2\Ric$ on each slice. We
+allow a boundary consisting of the initial slice and also use restrictions
+to closed time intervals. A \emph{worldline} is an integral curve of
+$\partial_t$, parametrized by time. A point \emph{survives} to a given time
+if its worldline is defined there. We call the point where it meets a slice
+its \emph{label} on that slice.
+
+\begin{theorem}[Worldline rigidity]\label{thm:rigidity}
+Let a Ricci flow spacetime of spatial dimension three have a worldline
+$p(t)$ on $[0,b]$. For each $t\in[0,b]$, let $(N_t,g_t)$ be the component
+of the time slice containing $p(t)$. Suppose that each $(N_t,g_t)$ is
+complete and $\Ric_{g_t}\ge0$. Then for $0\le s\le t\le b$ every point of
+$N_s$ survives to time $t$, and worldline transport gives a diffeomorphism
+$F_{s,t}:N_s\to N_t$.
+\end{theorem}
+
+\begin{corollary}\label{cor:product}
+A connected Ricci flow spacetime of spatial dimension three in which every
+spatial component is complete with nonnegative Ricci curvature is
+isomorphic, over its time image, to a
+classical complete Ricci flow on a fixed manifold.
+\end{corollary}
+
+\begin{proof}
+Take two points in the same component of a slice. On any compact
+subinterval of the first worldline's lifetime containing their common time,
+use that worldline as marker in Theorem~\ref{thm:rigidity}. Forward
+survival and surjectivity from earlier slices give the second worldline on
+the same subinterval. Interchanging the points proves equality of their
+maximal time intervals. The interval is constant along worldlines and on
+spatial components, hence locally constant by flow boxes. Connectedness
+makes it the full time image everywhere. Transport from one slice gives the
+smooth identification.
+\end{proof}
+
+In his thesis \cite{PeachThesis} and in the first version of his spacetime
+paper \cite[v1, \S1.2]{PeachSpace}, Peachey proposed proving completeness
+by establishing a product structure for Lai's spacetime. His surface
+theorem \cite[v2, Theorem 1.5]{PeachSpace} gives the analogue of
+Corollary~\ref{cor:product} for nonnegative Gauss curvature. His
+punctured-torus example \cite[v2, Example 1.3]{PeachSpace}, based on
+Topping's contracting cusp \cite{Cusp}, shows why the curvature hypothesis
+matters here as well. Taking its product with $\R$ gives complete
+noncompact three-dimensional slices, yet some worldlines have a positive
+lower endpoint in time.
+
+In Lai's construction the \emph{whole} component $N_t$ along an initial
+worldline is complete \cite[proof of Theorem 8.4]{Lai}. The metric on the
+initial manifold, however, is the pullback from the open image
+$F_{0,t}(N_0)\subset N_t$. If this image were proper, a segment to its
+boundary would pull back to an escaping curve of finite length.
+Theorem~\ref{thm:rigidity} rules out precisely this possibility.
+Section~\ref{sec:existence} gives the application, and
+Appendix~\ref{app:ambient} proves the two geometric properties of the
+components used there directly from the construction.
+
+\subsection{Proof of rigidity in outline}
+The proof is local in the initial time. In Section~\ref{sec:setup} we first
+obtain forward transport, without assuming that all points have earlier
+labels. We estimate the loss of distance by integrating the first variation
+against volume. When sectional curvature is initially nonnegative,
+Petrunin's estimate \cite{Pet} controls the loss of volume as well and
+implies properness. In the other case the initial manifold has one end and
+Ricci curvature is positive for a short time after the initial slice.
+
+Two obstructions remain. First, a noncompact component could become compact
+immediately. On a closed oriented three-manifold evolving with positive
+Ricci curvature we prove
+\[
+ -16\pi k\ \le\ \frac{d}{dt}\omega_k(g(t))\ \le\ 0
+ \quad\text{for almost every }t,
+\]
+where $\omega_k$ is the $k$-th width of the mod-two volume spectrum. The
+estimate combines the multiplicity-one theorem with Caniato's scalar
+spectral inequality \cite{Can}. Disjoint balls along an initial ray force a
+lower bound linear in $k$ as $t\downarrow0$. The variation estimate would
+carry it to a fixed positive time, contradicting sublinear growth on a
+compact slice (Section~\ref{sec:width}).
+
+Second, even if every slice is noncompact, an end of the initial manifold
+could move into a bounded region. For finitely many worldlines $z_j(t)$,
+impose the constraints
+\[
+ |u(x)-c_j|\le\delta_j+A d_t(z_j(t),x)^2 .
+\]
+They tighten along worldlines as time increases. We show that the infimum
+of Dirichlet energy subject to these constraints decreases by at most $Ct$
+in time $t$, with $C$ independent of local volume ratios. The principal
+estimate bounds $\int R|\nabla u|^2\dd V$ at suitable weighted minimizers.
+It uses the topology of their level surfaces and a summable estimate on
+large annuli (Sections~\ref{sec:obstacle} and \ref{sec:scalar}).
+
+If surjectivity fails at arbitrarily small times, we choose a point at
+initial distance $D$ and stop when its distance to the marker has halved.
+After rescaling distances by $D^{-1}$ and normalizing volume by $\Vol_0
+B_0(p,D)$, the energy error becomes
+\[
+ C\,\frac{tD}{\Vol_0 B_0(p,D)} .
+\]
+Linear volume growth from below suffices for this to tend to zero. The
+distance estimates identify the support of the surviving volume
+isometrically with the entire terminal limit (Section~\ref{sec:limit}).
+Truncated distance functions use up the full energy bound on this support,
+forcing the limit map to be locally constant on its complement. The point
+of halved distance would then lie in a region with one boundary point.
+Nonbranching and a choice of scales at the unique end exclude this
+configuration (Section~\ref{sec:final}).
+
+We use $\Delta=\diver\nabla$, write $R$ for scalar curvature and $dV$ for
+Riemannian volume, and take metric balls to be open unless otherwise
+indicated. Constants denoted by $C$ may change from line to line. We
+specify their dependence in estimates used across different geometries.
+Result numbers in citations refer to the
+indicated preprint versions when available.
+
+\section{Worldlines and distance estimates}\label{sec:setup}
+
+\subsection{Transport in the marked components}\label{sub:transport}
+Through Section~\ref{sec:final} we work under the hypotheses of
+Theorem~\ref{thm:rigidity}. Write $p=p(0)$ and $\M$ for the union of the
+$N_t$. Let $d_t$ and $dV_t$ denote distance and volume on $N_t$. The union
+is relatively open over $[0,b]$, since any compact path in a slice from a
+point to the marker can be transported for a
+common short time in both directions.
+
+\begin{lemma}[Bounded tubes and forward transport]\label{lem:transport}
+For $a>0$ the following tube is compact.
+\begin{equation}\label{eq:tube}
+ \bigcup_{0\le t\le b}\{x\in N_t:d_t(p(t),x)\le a\}.
+\end{equation}
+Distances are locally Lipschitz in space and time in worldline coordinates.
+For $s\le t$ the map $F_{s,t}$ is defined on
+all of $N_s$ and is an open embedding with
+\begin{equation}\label{eq:contraction}
+ F_{s,t}^*g_t\le g_s,\qquad F_{s,t}^*dV_t\le dV_s .
+\end{equation}
+If a point has no label in $N_0$, its backward worldline in the marked
+components escapes every bounded tube as it
+approaches its backward endpoint.
+\end{lemma}
+
+\begin{proof}
+At a fixed time $s$ the closed ball about $p(s)$ of radius $3a+3$ is
+compact by Hopf--Rinow. It can be transported by the time field over a
+neighborhood of $s$, on which the pulled-back metric is at least half the
+original metric. A path of length at most $a+1$ from the marked point
+cannot first exit the transported ball, since the length up to first exit
+would be at least $(3a+3)/\sqrt2$. This gives compact containment by a
+finite time covering, using closed subintervals inside the transport
+neighborhoods. The same argument on larger balls shows that distances
+between points in bounded regions are locally Lipschitz in space and time
+in worldline coordinates. Indeed minimizing segments between such points
+remain in a larger bounded region, and the transported metrics there vary
+smoothly. In particular the tube is closed in the compact set just
+constructed, which lies in $\M$, and is therefore compact. This part of the
+argument uses only smoothness, a marked worldline and slice completeness.
+It applies to any smooth family of complete
+metrics on the selected components.
+
+Every point of $N_s$ survives forward to $b$. Join it to $p(s)$ by a
+compact smooth path and transport the path for its common interval of
+existence. Its length cannot increase. Thus it stays in a region
+\eqref{eq:tube}, and the ordinary continuation theorem for smooth vector
+fields extends the whole path. In fact a common compact tube gives a
+uniform time of continuation at every point of the path, up to $b$.
+Uniqueness and smooth dependence give an open embedding. Integration of the
+flow equation gives \eqref{eq:contraction}, and transport of minimizing
+segments shows that the maps are $1$-Lipschitz.
+
+Conversely, trace a later point backwards in the selected components. If it
+fails to reach time zero, its distance from the marked worldline tends to
+infinity at its backward endpoint. Indeed this distance is nondecreasing
+backwards. If bounded, the entire minimizing segment to the marker at each
+such time lies in a common compact tube. The segments can therefore be
+transported backwards for a uniform short time, up to the initial boundary
+if reached. This would continue the point within the marked component.
+\end{proof}
+
+\subsection{Reduction to short times}\label{sub:restart}
+By transport to the last time we may now view the spacetime under
+consideration as a relatively open subset of $N_b\times[0,b]$ with
+increasing spatial domains. Indeed $(x,t)\mapsto(F_{t,b}(x),t)$ is
+injective and a local diffeomorphism by smooth dependence on starting time
+and position. All distances below are intrinsic to the slice in question.
+
+Consequently it suffices to prove that $F_{0,t}$ is onto for all
+sufficiently small $t>0$. Indeed this local statement applies with any
+$a<b$ as the new initial time. For $y\in N_t$ with $t>0$ let $a$ be the
+infimum of its backward times of existence in the marked components. These
+times form an interval by forward survival and uniqueness of integral
+curves. If the infimum is not attained, take $u\in(a,t)$ so close to $a$
+that $F_{a,u}$ is onto. The label of $y$ at $u$ would then come from $N_a$,
+a contradiction. An attained infimum must be zero by local transport
+backwards. Thus all worldlines reach time zero, proving the full assertion.
+If $N_0$ is compact, surjectivity already follows from openness and
+closedness of the image. We assume henceforth that $N_0$ is noncompact, and
+allow ourselves to shorten the interval.
+
+\subsection{A segment inequality}
+Here and below write $V_t(x,r)=\Vol_t B_t(x,r)$ and $V_t(r)=V_t(p(t),r)$.
+We use the following form of the segment inequality of Cheeger and Colding
+\cite[Theorem 2.11]{CC}. For measurable $D_1,D_2\subset B(q,r)$ on a
+complete three-manifold with $\Ric\ge0$ and $f\ge0$ measurable,
+\begin{equation}\label{eq:segment}
+ \int_{D_1\times D_2}\int_{\gamma_{xy}} f\dd s\dd V_x\dd V_y
+ \le 4r\bigl(\Vol D_1+\Vol D_2\bigr)\int_{B(q,3r)} f\dd V ,
+\end{equation}
+where $\gamma_{xy}$ is the unique minimizing segment for almost every pair.
+For the second half of the segment fix $x$ and use polar coordinates about
+$x$. At final radius $\ell\le2r$ and $\ell/2\le s\le\ell$, the volume
+density satisfies $J(\ell)\le4J(s)$. For fixed $s$ the possible $\ell$
+occupy an interval of length at most $r$. Reversing the integration proves
+the estimate for this half, and interchanging the endpoints handles the
+first half. In particular, for $B=B(q,r)$ and $u$ locally Lipschitz,
+\begin{equation}\label{eq:poincare}
+ \int_{B\times B}|u(x)-u(y)|\dd V_x\dd V_y
+ \le 8r\,\Vol(B)\int_{3B}|\nabla u|\dd V .
+\end{equation}
+Here $cB=B(q,cr)$. The estimate extends to Sobolev functions by
+approximation and to characteristic functions of locally finite perimeter
+with the last integral replaced by the perimeter in $4B$. For the latter
+assertion, approximate the indicator strictly in $\mathrm{BV}(4B)$, so the
+$L^1$ error tends to zero and the gradient integrals on $4B$ converge to
+the perimeter there.
+
+The normalization in the final argument uses the Calabi--Yau linear lower
+bound for volume growth \cite{Yau}. We need its localized form along a ray.
+In particular $V_0(r)\ge c r$ for $r\ge1$, with $c>0$ depending on the
+initial manifold and $p$. To see this, take a point $q$ at distance $r\ge4$
+along a ray from $p$. The initial unit ball is in the annulus about $q$ of
+radii $r-1,r+1$. Bishop--Gromov comparison gives
+\begin{equation}\label{eq:rayvolume}
+ V_0(1)\le\frac{6}{r+1}V_0(q,r+1)
+ \le \frac{6(r+1)^2}{(r/8)^3} V_0(q,r/8).
+\end{equation}
+This bounds $V_0(q,r/8)/(r/8)$ below by a fixed positive number and also
+proves the asserted linear growth by containment in $B_0(p,2r)$.
+
+\subsection{Volume and distance along worldlines}
+Write $r_t(x)=d_t(p(t),x)$ and use
+$\partial_t$ at fixed worldline labels. Define
+\[
+ W_p(x,t)=-\partial_t r_t(x),\qquad
+ W(x,y,t)=-\partial_t d_t(x,y).
+\]
+These nonnegative functions are defined almost everywhere. At a pair off
+the cut locus the latter is the integral of $\Ric(\dot\gamma,\dot\gamma)$
+along the unit speed minimizing segment. The first variation holds locally
+in the spacetime by \eqref{eq:tube}. All the following estimates refer to
+this fixed spacetime before rescaling.
+
+We recall the weak distance comparison used below. See also \cite{MMU} for
+the distributional Hessian of the distance function. Away from its center a
+distance function on a smooth complete manifold is locally semiconcave.
+Indeed the length variations along a minimizing segment, with endpoint
+displacements interpolated linearly in a parallel frame, give smooth upper
+supports with locally uniform upper Hessian bounds. On compact subsets away
+from the center this uses only bounded length, a positive lower length
+bound and bounded geometry on a larger compact set. The singular part of
+its distributional Laplacian is therefore nonpositive. The ordinary index
+form estimate off the cut locus gives the distributional comparison $\Delta
+d\le2/d$ for $\Ric\ge0$ in dimension three. In particular $\Delta d^2\le6$
+everywhere, using smoothness of the square near the center.
+
+\begin{lemma}\label{lem:averages}
+There is a constant $C$ such that, for $D\ge1$ and $0\le t\le b$,
+\begin{align}
+ \int_{B_t(p(t),D)} W_p\dd V_t&\le C V_t(D),\label{eq:W}\\
+ V_t(D)+\int_0^t\int_{B_s(p(s),D)}R\dd V_s\dd s
+ &\le C V_0(D).\label{eq:volume}
+\end{align}
+For fixed $A\ge1$ and $h>0$ one also has
+\begin{equation}\label{eq:Wpair}
+ \int_{\substack{x,y\in B_t(p(t),AD)\\d_t(x,y)\ge hD}}
+ W(x,y,t)\dd V_t(x)\dd V_t(y)
+ \le \frac{C(A,h)}D\,V_0(D)^2.
+\end{equation}
+Time derivatives in these formulas may equivalently be defined off the cut
+loci by the first variation formula.
+\end{lemma}
+
+\begin{proof}
+For $r_t>1$ the index form along the radial segment, evaluated on parallel
+normal fields multiplied by $\min\{s,1\}$ at arclength $s$, gives
+\[
+ W_p\le C-\Delta r_t .
+\]
+Indeed, the sum of the two derivative costs is $2$ and the omitted
+curvature integral is supported on the first unit segment, where curvature
+is uniformly bounded by \eqref{eq:tube}. On $r_t\le2$ the speed is bounded
+by smoothness on a compact tube. By the sign of the singular part, the
+inequality on $r_t>1$ may be integrated against a nonnegative cutoff.
+Choose it equal to one on $2\le r_t\le D$, zero on $r_t\le1$ and $r_t\ge
+2D$, with bounded gradient, for $D\ge 2$. Integration by parts and volume
+doubling prove \eqref{eq:W} for $D\ge2$. The bound on the compact tube
+covers $1\le D\le2$.
+
+Take a decreasing Lipschitz cutoff $\eta$ equal to one on $[0,1]$ and zero
+on $[2,\infty)$. The quantity $H(t)=\int\eta(r_t/D)\dd V_t$ is absolutely
+continuous. Locally in time the whole support, including the support on
+nearby slices, lies in the transport of a fixed compact ball by the
+first-exit proof of Lemma~\ref{lem:transport}. In this chart the distance
+is uniformly Lipschitz in time and the
+volume density is smooth. For almost every $t$,
+\[
+ H'(t)+\int\eta(r_t/D)R\dd V_t
+   \le \frac{C}{D}V_t(2D)\le \frac{C'}{D}H(t).
+\]
+Multiplication by $e^{-C't/D}$ and integration give \eqref{eq:volume},
+since $H(t)\ge V_t(D)$ and $H(0)\le8V_0(D)$.
+In particular, for every fixed $L\ge1$ we have
+\begin{equation}\label{eq:scalarmass}
+ \int_0^b\int_{N_t}(1+r_t/L)^{-6}R\dd V_t\dd t<\infty
+\end{equation}
+by summation on dyadic annuli and the Euclidean upper volume bound.
+
+The two-point estimate has a different scale. We can eliminate the
+curvature at both endpoints by using the two Laplacians together. Put
+$\ell=d_t(x,y)$ and use the coefficients $\cos(\pi s/(2\ell))$ and
+$\sin(\pi s/(2\ell))$ for the two index form tests. Their squared sum is
+one, giving in the distributional sense off the diagonal
+\[
+ W(x,y,t)\le \frac{\pi^2}{2\ell}-(\Delta_x+\Delta_y)d_t(x,y).
+\]
+Indeed the sum of the two gradient costs over the two normal directions is
+$\pi^2/(2\ell)$. The inequality on the regular set extends by the sign of
+the singular parts in each variable. Spatial Lipschitz tests are valid here
+by uniform and Sobolev approximation on compact subsets. Multiply by
+spatial cutoffs equal to one on the two balls of radius $AD$ and zero
+outside the doubled balls, and by a separation cutoff equal to one for
+$\ell\ge hD$ and zero for $\ell\le hD/2$. The gradients of the product are
+bounded by $C(A,h)/D$. Integration by parts, doubling and \eqref{eq:volume}
+give \eqref{eq:Wpair}.
+\end{proof}
+
+\subsection{The curvature alternatives}
+We now separate the two geometric cases. The following maximum principle
+allows the same localization in the present argument and in the
+construction of the ambient flow. Its proof in Appendix~\ref{app:ambient}
+works even when the original metrics are incomplete.
+
+\begin{lemma}\label{lem:localize}
+Consider the components along a marked worldline on $[0,b]$ in a smooth
+Ricci flow spacetime of spatial dimension three. Write $\mathcal
+L=\partial_t-\Delta_{g_t}$. An upper support at a point is a function that
+agrees there with the given function and dominates it on a spacetime
+neighborhood. Let $f>0$ be smooth with $\mathcal L f\ge0$ and suppose
+$f^2g_t$ is complete on every such component. Let $G$ be continuous,
+nonnegative initially, with $f$ bounded on $\{G<0\}$. Suppose that at each
+point where $G<0$ there is a smooth upper support $\widetilde G$ satisfying
+$\mathcal L\widetilde G\ge cG^2$ at contact,
+for some fixed $c>0$. Then $G\ge0$.
+\end{lemma}
+
+We record the reaction terms used here and in the appendix. Write
+$\lambda_1\le\lambda_2\le\lambda_3$ for the eigenvalues of Ricci. In a
+frame transported by the time field
+Hamilton's evolution equation \cite{Ham} is
+\[
+ (\partial_t-\Delta)\Ric_{ij}
+ = 2R_{ik\ell j}\Ric^{k\ell}-2\Ric_i{}^k\Ric_{kj},
+ \qquad R_{ijji}=K_{ij}
+\]
+in orthonormal coordinates, with $K_{ij}$ sectional curvature. This follows
+by substituting
+$\partial_t\Gamma^k_{ij}=-\nabla_i\Ric_j{}^k-\nabla_j\Ric_i{}^k+
+\nabla^k\Ric_{ij}$ into
+$\partial_t\Ric_{ij}=\nabla_k\partial_t\Gamma^k_{ij}-
+\nabla_i\partial_t\Gamma^k_{kj}$ and commuting derivatives using
+$\diver\Ric=\frac12\,dR$. In a moving orthonormal frame diagonalizing Ricci
+at the point in question, the reaction on a least eigenvector is
+\begin{equation}\label{eq:eigenreaction}
+ 2\sum_{j=2,3} K_{1j}\lambda_j
+ =\lambda_1(\lambda_2+\lambda_3)+(\lambda_2-\lambda_3)^2 .
+\end{equation}
+This local identity holds irrespective of the signs of the eigenvalues. To
+use it at a multiple eigenvalue, extend a least unit eigenvector as a
+smooth unit field $V$ with vanishing spatial covariant derivative at the
+point and evaluate the Ricci tensor on $V$. The resulting scalar function
+touches $\lambda_1$ from above. In its evolution the unit condition gives
+$\langle\Delta V,V\rangle=0$ and $\langle\partial_tV,V\rangle=\lambda_1$,
+which cancels the term $-2\lambda_1^2$. The analogous formula holds on any
+other eigenvector by permuting the indices. In dimension three the
+curvature operator is diagonal in the induced basis with
+$2K_{ij}=\lambda_i+\lambda_j-\lambda_k$ for distinct $i,j,k$.
+
+\begin{proposition}\label{prop:sec}
+If $N_0$ has nonnegative sectional curvature, then $F_{0,t}$ is onto for
+all sufficiently small positive $t$.
+\end{proposition}
+
+\begin{proof}
+First, sectional curvature stays nonnegative. To see this, write
+$k=K_{12}=R/2-\lambda_3$ for the least sectional curvature. Choose a unit
+vector field $V$ as above, now extending an eigenvector for $\lambda_3$.
+Then $R/2-\Ric(V,V)$ is an upper support for
+$k$. At contact its reaction is
+\[
+ \sum_{i=1}^3\lambda_i^2-2(K_{13}\lambda_1+K_{23}\lambda_2)
+ =2(k^2+K_{13}K_{23}).
+\]
+Here we used $\mathcal L R=2|\Ric|^2$. Where $k<0$, the two other sectional
+curvatures in this frame are positive by $\Ric\ge0$.
+Lemma~\ref{lem:localize} with $f=1$ applies.
+
+Petrunin's estimate \cite[Theorem 1.1]{Pet} bounds the scalar curvature
+integral on a unit ball in any complete three-manifold of sectional
+curvature at least $-1$ by a numerical constant. Rescaling our
+nonnegatively curved slices gives
+\begin{equation}\label{eq:pet}
+ \int_{B_s(p(s),2D)} R\dd V_s\le C D\qquad (D>0).
+\end{equation}
+Suppose $d_0(p,x)=D\ge1$ and $d_t(p(t),F_{0,t}(x))\le D/2$. Let
+$Z=B_0(x,D/8)$ and $Z_s=F_{0,s}(Z)$. The latter lies in $B_s(p(s),2D)$, and
+$\Vol_0 Z\ge c V_0(D)$ by comparison at $x$. Consequently
+\[
+ \Vol_t Z_t=\Vol_0 Z-\int_0^t\int_{Z_s}R\dd V_s\dd s
+   \ge c V_0(D)-C tD\ge(c/2)V_0(D)
+\]
+for all sufficiently small $t$ independent of $D$, by \eqref{eq:rayvolume}.
+Every label in $Z$ loses at least $D/4$ in radial distance. Its volume
+element at time $t$ is at most the volume element at each intermediate
+time. Integrating the radial speed against this terminal volume and using
+\eqref{eq:W}--\eqref{eq:volume} and doubling gives
+\[
+ \frac{D}{4}\Vol_t Z_t
+ \le\int_0^t\int_{B_s(p(s),2D)} W_p\dd V_s\dd s
+ \le C t V_0(D).
+\]
+Indeed the radial distance is locally Lipschitz along each worldline and
+the cut locus has zero spatial volume on each slice, so Fubini applies.
+These bounds are incompatible for $D\ge1$ and sufficiently small $t$. For
+each such $t$ we have $d_t(p(t),F_{0,t}(x))>d_0(p,x)/2$ outside the initial
+unit ball. Thus the preimage of a compact set is closed and bounded in
+$N_0$, hence compact. The proper open
+embedding has closed image and is onto.
+\end{proof}
+
+\begin{lemma}\label{lem:oneend}
+If some plane in $N_0$ has negative sectional curvature, then $N_0$ has one
+end. After shortening $[0,b]$, all
+positive-time slices have positive Ricci curvature.
+\end{lemma}
+
+\begin{proof}
+The assertion about ends follows from the Cheeger--Gromoll splitting
+argument \cite{CG}. Indeed, minimizing segments between points going out
+different ends must meet a fixed compact set, so a subsequence limits to a
+line $\gamma$. Its two Busemann functions
+$b_\pm(x)=\lim_{s\to\infty}(s-d_0(\gamma(\pm s),x))$ are subharmonic by
+Laplacian comparison. Their sum is nonpositive by the triangle inequality
+and vanishes on $\gamma$, so it vanishes everywhere. Thus $b_+$ is
+harmonic. Its gradient has norm at most one, with equality on the line, and
+is parallel by Bochner's formula and the maximum principle. Curvatures in
+planes containing this field vanish. The perpendicular plane has
+nonnegative curvature by $\Ric\ge0$. In a frame adapted to the parallel
+field these are the eigenvalues of the curvature operator, a contradiction.
+
+We next show that after shortening $[0,b]$ we have $\Ric>0$ at all positive
+times. Choose $b$ strictly inside the interval on which a chosen negative
+plane persists at its transported point. Since $\Ric\ge0$,
+\eqref{eq:eigenreaction} is nonnegative, and every smooth lower test for
+$\lambda_1$ also touches the upper support $\Ric(V,V)$ from below. Thus
+$\lambda_1$ is a supersolution of the heat equation. At a positive time
+where $\lambda_1=0$, this support has a spatial minimum and nonpositive
+left time derivative. Its reaction is therefore at most zero. Hence
+$\lambda_2=\lambda_3$ by \eqref{eq:eigenreaction}. All sectional curvatures
+at such a point are therefore nonnegative. At the chosen point the least
+eigenvalue must consequently be positive at every positive time in the
+interval. Positivity propagates over the connected slice by the strong
+minimum principle. Explicitly, transport a relatively compact connected
+smooth domain containing a path to the point in question slightly
+backwards, and compare on it with the solution of the zero boundary heat
+equation starting with a nonzero nonnegative bump near the chosen point.
+Scalar comparison is valid by the test just given, or by the first contact
+argument with a strict subsolution.
+\end{proof}
+
+From now on, in proving Theorem~\ref{thm:rigidity} we may assume the
+hypotheses and conclusions of Lemma~\ref{lem:oneend}.
+
+\section{Excluding instantaneous compactification}\label{sec:width}
+
+Suppose that the marked component is compact at times tending down to zero.
+Forward transport then gives a closed Ricci flow for all positive times. We
+will compare its volume spectrum with the cost of simultaneously bisecting
+many disjoint balls in $N_0$. The use of a width under Ricci flow goes back
+to the extinction argument of Colding and Minicozzi \cite{ColMin}. We need
+a lower bound for the time derivative, for every $k$ in the mod-two volume
+spectrum, with a constant linear in $k$.
+
+\subsection{An index estimate for the area derivative}
+
+\begin{lemma}\label{lem:index}
+Let $\Sigma$ be a closed connected two-sided minimal surface of Morse index
+$i$ in an oriented Riemannian three-manifold
+of positive Ricci curvature. Then
+\begin{equation}\label{eq:index}
+ \int_\Sigma \tr_{T\Sigma}\Ric\dd A\le16\pi i .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $g$ for the genus, $\nu$ for a unit normal, and set
+$Q=|\mathrm{II}|^2+\Ric(\nu,\nu)$. In particular $i\ge1$ by the constant
+test function for the Jacobi form. The Gauss equation gives
+\[
+ \tr_{T\Sigma}\Ric=Q+2K_\Sigma .
+\]
+For this identity and the index convention see also \cite[Lemma 3.3]{Can}.
+Caniato's scalar spectral inequality \cite[Theorem 1.4]{Can} applied to the
+positive potential $Q$ gives
+\begin{equation}\label{eq:caniato}
+ \left(1-\frac{i}{N}\right)\int_\Sigma Q\dd A
+ \le 4\pi(g+N-1),\qquad N\ge2 .
+\end{equation}
+Here the useful choice is $N=2i$. It cancels the genus term exactly when we
+add $2\int_\Sigma K_\Sigma\dd A=8\pi(1-g)$, proving \eqref{eq:index}.
+
+For completeness we give the
+positive-potential case of Caniato's argument \cite[\S2]{Can}.
+
+Fix any integer $N\ge2$ and give $\Sigma$ its conformal structure. A
+holomorphic line bundle of degree $g+N-1$ has at least $N$ independent
+holomorphic sections by Riemann--Roch. Choosing $N$ of them and removing
+their common zero divisor gives a linearly full holomorphic map
+$f:\Sigma\to\mathbb{CP}^{N-1}$ of degree $d\le g+N-1$. Let
+$P([z])=zz^*/(z^*z)$ be the orthogonal rank-one projector. After a
+projective change of coordinates, $\Psi=P\circ f$ satisfies
+\begin{equation}\label{eq:balance}
+ \int_\Sigma Q\Psi\dd A=\frac{I}{N}\int_\Sigma Q\dd A .
+\end{equation}
+Indeed the pushforward $\alpha$ of the probability measure proportional to
+$Q\dd A$ gives mass zero to every projective hyperplane. On positive
+Hermitian matrices $B$ of determinant one minimize
+\[
+ \int \log\frac{z^*Bz}{z^*z}\dd\alpha([z]).
+\]
+This function is proper. For a sequence escaping compact sets, take a
+subsequence with convergent ordered orthonormal eigenbases and let
+$\lambda_1\ge\cdots\ge\lambda_N$ be the logarithms of the eigenvalues. Then
+$D=\lambda_1-\lambda_N\to\infty$ and, on a further subsequence,
+$\lambda_1/D\to a\ge1/N$ by the trace condition on the logarithms. The
+integrand divided by $D$ lies in $[-1,1]$ and tends to $a$ outside the
+limiting hyperplane perpendicular to the first basis vector. This proves
+properness by dominated convergence. At the minimum differentiate along
+$B^{1/2}\exp(sH)B^{1/2}$ for traceless Hermitian $H$. This gives
+\eqref{eq:balance} after composing $f$ with $B^{1/2}$.
+
+Use the real Hilbert--Schmidt inner product on Hermitian matrices. Then
+$|\Psi|^2=1$ and $\int_\Sigma |d\Psi|^2\dd A=4\pi d$. In fact the pullback
+by $P$ of the Euclidean metric is twice the Fubini--Study metric normalized
+by $\Area(\mathbb{CP}^1)=\pi$, as one sees by differentiation at
+$[1:0:\cdots:0]$ and unitary invariance. The energy identity follows by
+conformality. Choose an orthonormal basis $e_j$ of the matrix space so that
+all but at most $i$ of the real functions $u_j=\tr(e_j\Psi)$ are
+$L^2$-orthogonal to the negative spectral subspace of $-\Delta_\Sigma-Q$.
+Indeed the map taking a matrix to the orthogonal projection of its
+coordinate function onto that space has rank at most $i$. Choose a basis
+adapted to its kernel. For the functions in the kernel, $\int Q
+u_j^2\le\int|du_j|^2$. For each exception, $u_j^2\le\tr(e_j^2\Psi)$, and
+hence $\int Q u_j^2\le N^{-1}\int Q$ by \eqref{eq:balance}. Summing yields
+\[
+ \int_\Sigma Q\dd A
+ =\sum_j\int_\Sigma Q u_j^2\dd A
+ \le 4\pi d+\frac{i}{N}\int_\Sigma Q\dd A ,
+\]
+which gives \eqref{eq:caniato}.
+\end{proof}
+
+\subsection{Variation of critical values}
+For perturbed metric families, Marques, Neves and Song \cite[Lemma 2]{MNS}
+compute derivatives of widths by the first variation of area. Here the
+prescribed path of metrics must satisfy the Ricci flow equation. To work
+directly on this path, we use the following critical-value lemma after a
+finite-dimensional reduction.
+
+\begin{lemma}\label{lem:critical}
+Let $G(t,z)$ be smooth on an open subset of $I\times\R^m$ and let
+$w:I\to\R$ be locally Lipschitz on an open
+interval. For almost every $t$, every $z$ with
+\[
+ G(t,z)=w(t),\qquad D_zG(t,z)=0
+\]
+satisfies $\partial_tG(t,z)=w'(t)$.
+\end{lemma}
+
+\begin{proof}
+Work at differentiability times of $w$. For $m=0$ the assertion follows by
+differentiating at nonisolated zeros of $G-w$. Induct on $m$. First
+consider points where $D_z^\alpha G\ne0$ for some spatial multi-index with
+$2\le|\alpha|\le m$. Group them by the smallest such order and a choice of
+$\alpha$ of that order. Fix $k$ with $\alpha_k>0$ and let $e_k$ be the
+$k$-th unit multi-index. Throughout this group $D_z^{\alpha-e_k}G$ vanishes
+and has nonzero $z_k$ derivative. Its zero set is locally a graph over $t$
+and $m-1$ spatial coordinates. Restricting $G$ to the graph preserves the
+two critical value conditions and the time partial derivative at the points
+considered, since $D_zG=0$ there. Countably many such charts suffice, so
+induction treats these points.
+
+At the remaining points $D_z^\alpha G=0$ whenever $1\le|\alpha|\le m$.
+Restrict to a compact coordinate box and to points with
+$|w'(t)-G_t(t,z)|\ge\delta>0$. By countably many subdivisions we can assume
+the oscillation of $G_t$ on the box is at most $\delta/4$ and
+\[
+ |w(t')-w(t)-w'(t)(t'-t)|\le(\delta/4)|t'-t|
+\]
+for times in the chosen set. For the latter subdivision first group points
+by a common radius of differentiability to this accuracy and then use
+shorter intervals. For two such points, Taylor expansion in $z$ at fixed
+$t$, followed by integration in time at $z'$, gives
+\[
+ (\delta/2)|t'-t|\le C|z'-z|^{m+1}.
+\]
+Covering the spatial box by $O(\eps^{-m})$ cubes of side $\eps$ shows that
+the time projection has measure zero. A countable choice of boxes and
+$\delta\downarrow0$ finishes the proof.
+\end{proof}
+
+\subsection{The width estimate}
+Recall the mod-two volume spectrum of a closed connected Riemannian
+three-manifold $P$. We use the space of boundaries of finite-perimeter
+sets, in the flat topology. The map sending a set to its boundary is a
+double cover, with complementary sets as the two preimages. Its class is
+denoted by $\lambda$ in degree-one cohomology with $\Z/2$ coefficients. A
+$k$-sweepout is a flat-continuous map $\Phi$ from a finite parameter
+complex to the space of boundaries, with no concentration of mass and with
+$(\Phi^*\lambda)^k\ne0$. The latter condition uses the cup product. No
+concentration means that the supremum over the family and the centers of
+the mass in a ball of radius $r$ goes to zero with $r$. The infimum over
+such sweepouts of the supremum of their masses is $\omega_k(P,g)$. We use
+the usual cubical parameter spaces. The equality of this width with the one
+defined using $\mathbf F$-continuous sweepouts is recorded in \cite[\S5,
+Remark 5.7]{MN}. The filling cover uses the $L^1$ topology on sets. Its
+local sections follow by filling small flat differences by sets of small
+volume, uniquely up to the choice of the
+smaller filling \cite[Claim 5.2]{MN}.
+
+We need two results of min-max theory.
+\begin{enumerate}
+\item For each fixed smooth metric, $\omega_k(P,g)=O_g(k^{1/3})$
+by the Gromov--Guth estimate \cite{Gromov,Guth}, in the form proved by
+Marques and Neves \cite[Theorem 5.1]{MNupper}. The Weyl law \cite{LMN}
+gives the precise asymptotic growth.
+\item If $P$ is oriented and $\Ric_g>0$, each $\omega_k(P,g)$ is
+the area of a smooth closed connected embedded two-sided minimal surface of
+index at most $k$, counted once. This is Zhou's multiplicity-one theorem
+\cite[Theorems A, 5.2 and Remark 0.1]{Zhou} together with compactness.
+Indeed one may approximate by bumpy metrics of positive Ricci curvature
+\cite{White}. The min-max components for these metrics are two-sided and
+have multiplicity one and total index at most $k$. There can be only one
+component by Frankel's argument. Along a shortest segment between two
+disjoint components, the second variations for a parallel orthonormal pair
+transverse to the segment sum to minus the integral of the directional
+Ricci curvature. The endpoint traces vanish
+by minimality, contradicting minimization.
+
+The admissible sweepouts are unchanged under a uniform bi-Lipschitz change
+of the ambient metric. Comparison of area integrands thus gives convergence
+of the widths and in particular a uniform area bound for fixed $k$. Sharp's
+compactness theorem for varying ambient metrics \cite[Theorem A.6 and
+Corollary A.7]{Sharp} gives smooth single-sheeted convergence on a
+subsequence. Hence the limit is two-sided, has index at most $k$ and has
+area $\omega_k(P,g)$.
+\end{enumerate}
+
+\begin{proposition}\label{prop:width}
+On a closed connected oriented three-manifold evolving by Ricci flow with
+positive Ricci curvature,
+\[
+ 0\le \omega_k(g(s))-\omega_k(g(t))\le16\pi k(t-s),
+ \qquad s<t,\quad k\ge1 .
+\]
+\end{proposition}
+
+\begin{proof}
+As the metrics decrease, the supremum of the areas in any fixed sweepout is
+nonincreasing. Smooth metric comparison on the closed manifold gives local
+Lipschitz continuity of $w(t)=\omega_k(g(t))$. We verify that almost
+everywhere its derivative is the metric variation of area at a
+representative as in item 2. In a fixed tubular chart about a two-sided
+embedded minimal surface at time $t_0$, write nearby surfaces as normal
+graphs of $u\in C^{2,\alpha}$, $0<\alpha<1$. The scalar mean curvature map
+into $C^{0,\alpha}$ is smooth in $(t,u)$. Its differential in $u$ at
+$(t_0,0)$ is, up to sign, the self-adjoint Jacobi operator. Let $K$ denote
+its finite-dimensional kernel. Project the equation onto the $L^2$
+orthogonal complement of $K$. By elliptic Fredholm theory the differential
+restricted to this complement is an isomorphism. All projections use the
+metric at $t_0$. The implicit function theorem therefore expresses every
+nearby minimal graph as $u=z+v(t,z)$, with $z\in K$ and $v$ smooth and
+valued in $K^\perp$. We only need the inclusion of minimal graphs in this
+family. The component of the equation in $K$
+need not vanish at other parameters.
+
+Let $G(t,z)$ be the area of this graph in $g(t)$. At a minimal graph the
+first variation gives $D_zG=0$ and $G_t=-\int_\Sigma\tr_{T\Sigma}\Ric\dd
+A$. Countably many charts suffice for all pairs of a time and a
+representative. Indeed the space of smooth embeddings of each fixed closed
+surface is second countable in its smooth topology, the normal graph
+neighborhoods are open up to reparametrization, and the surface types are
+countable. Lemma~\ref{lem:critical} applies in all these charts
+simultaneously for almost every time. Lemma~\ref{lem:index} now gives
+$w'\ge-16\pi k$, which integrates to the assertion.
+\end{proof}
+
+\subsection{Application to the ambient spacetime}
+\begin{proposition}\label{prop:noncompact}
+If $N_0$ is noncompact and $\Ric_{g_t}>0$ for $0<t\le b$, then $N_t$ is
+noncompact for all sufficiently small $t>0$.
+\end{proposition}
+
+\begin{proof}
+If compact times accumulate at zero, then every $N_t$ for $0<t\le b$ is
+compact. Indeed a forward embedding from a compact slice has open and
+closed image. All the positive slices can thus be identified smoothly with
+$N_b$. For this identification, $F_{t,b}\circ F_{0,t}=F_{0,b}$, so the open
+subset occupied by initial labels is fixed. Let $P\to N_b$ be the identity
+if $N_b$ is orientable and its connected orientation cover otherwise. Pull
+the positive-time flow back to $P$. Choose one component of the preimage in
+$P$ of the open set $F_{0,b}(N_0)$. This is a connected one- or two-sheeted
+cover of $N_0$, hence complete and noncompact for the lifted initial
+metric. Its inclusion in $P$ gives a lift $\widehat F_t$ of the worldline
+embedding composed with the covering projection, for all $t>0$ under the
+identification. For the remainder of this subsection write $(N_0,g_0)$ for
+this covering manifold with the lifted initial metric, and $p$ for a lift
+of the initial marker. Write $g(t)$ for the metric on $P$.
+
+On $N_0$ take a ray from $p$ and the balls $B_j$ centered on it at
+distances $4^j$ with radii $a_j=4^j/8$, $j\ge1$. The balls $4B_j$ are
+pairwise disjoint, and \eqref{eq:rayvolume} gives $\Vol_0(B_j)/a_j\ge c>0$.
+For each fixed $k$, the pulled-back metrics from $P$ converge to $g_0$ on a
+compact neighborhood of the first $k$ enlarged balls. In particular they
+are at least $g_0/2$ there for all sufficiently small $t$.
+
+We use a bisection argument related to the lower bounds for widths on
+disjoint domains \cite[\S3]{Guth}, \cite[\S1.4]{LMN}. The volumes in the
+argument will always be measured at time zero, even though the area is
+evaluated at time $t$.
+
+Every $k$-sweepout of $P$ contains a boundary whose fillings bisect the
+initial volume of each of the first $k$ balls. In fact, on the pullback to
+the parameter complex of the double cover of fillings, take the continuous
+odd map to $\R^k$ whose $j$-th entry is
+\[
+ \Vol_0\bigl(B_j\cap \widehat F_t^{-1}(\Omega)\bigr)
+             -\tfrac12\Vol_0(B_j),
+\]
+where $\Omega$ denotes the chosen filling. Continuity follows from $L^1$
+continuity and smooth comparison on the fixed balls. If this map had no
+zero, normalization would give an equivariant map to $\sph^{k-1}$. The
+class of the cover would then be pulled back from $\mathbb{RP}^{k-1}$,
+contradicting its nonzero $k$-th power.
+
+For a bisecting filling, \eqref{eq:poincare} applied to its indicator gives
+initial perimeter at least $\Vol_0(B_j)/(16a_j)$ in each $4B_j$. The
+corresponding areas in the positive-time metric are at least half as large.
+Adding over the disjoint balls gives $\omega_k(g(t))\ge c_0 k$ for
+$0<t<t(k)$, with $c_0>0$ independent of $k$. Fix $0<\tau\le b$. For each
+$k$ apply Proposition~\ref{prop:width} with $0<t<\min\{t(k),\tau\}$ and let
+$t\downarrow0$. This gives
+\[
+ c_0 k\le \omega_k(g(\tau))+16\pi k\tau .
+\]
+Dividing by $k$ and letting $k\to\infty$
+contradicts this inequality when $16\pi\tau<c_0$.
+\end{proof}
+
+We henceforth shorten $[0,b]$ so that all marked components are noncompact.
+The next two sections only require $\Ric\ge0$.
+
+\section{Dirichlet minima with moving obstacles}\label{sec:obstacle}
+
+A family of functions on a noncompact flow can lose Dirichlet energy
+through contraction of the volume form. We will compare minimum energies
+while prescribing values, up to a small error, near finitely many moving
+points. The quadratic growth of the allowed error will control the gradient
+at a contact with an obstacle. All lengths in the next proposition are in
+the units of the given flow.
+
+\begin{proposition}\label{prop:obstacle}
+Suppose the components $(N_t,g_t)$ along $p(t)$, $0\le t\le b$, satisfy the
+hypotheses of Theorem~\ref{thm:rigidity} and are all noncompact. Use the
+forward embeddings from Lemma~\ref{lem:transport}. Fix $m\ge1$ points
+$z_j\in N_0$, write $z_j(t)=F_{0,t}(z_j)$, and impose the constraints
+\begin{equation}\label{eq:constraints}
+ |u(x)-c_j|\le\delta_j+A d_t(z_j(t),x)^2,\qquad 1\le j\le m,
+\end{equation}
+where $A>0$, $c_j\in\R$ and $\delta_j\ge0$. Suppose a bounded Lipschitz
+function $f$ on $N_b$ of finite Dirichlet energy satisfies these
+constraints at time $b$. Then there is a bounded Lipschitz function $u$ on
+$N_0$ satisfying them at time zero with
+\begin{equation}\label{eq:obstacle}
+ \int_{N_0}|\nabla u|^2\dd V_0
+ \le \int_{N_b}|\nabla f|^2\dd V_b + Cb .
+\end{equation}
+The constant depends only on $m,A$, an upper bound for $\max_j|c_j|$ and an
+upper bound for $\max_j d_0(p,z_j)$. In particular it is independent of the
+spacetime, $b$, the $\delta_j$ and the Lipschitz constant of $f$.
+\end{proposition}
+
+For a fixed covector the Ricci flow changes its squared norm times volume
+by a nonnegative Ricci term and a term involving $-R$. The crucial bound,
+proved in Section~\ref{sec:scalar}, is
+\[
+ \int R|\nabla u|^2\dd V\le C
+\]
+for minimizers of integrable weighted energies. The constant is independent
+of the volume ratios and of the scale of the weight. We first construct the
+minimizers and obtain local estimates. In the time comparison we truncate
+the weights to avoid any regularity assumption at infinity.
+
+The gradient factor is important. The analogue of \eqref{eq:pet} under
+$\Ric\ge0$ alone fails. In dimension three Hao and Zhu \cite{HZ}
+constructed a complete metric on $\R^3$ with $\Ric>0$ for which
+$r^{-1}\int_{B(p,r)} R\dd V$ has infinite limsup. Xu \cite[Theorem 1.1 and
+end of \S1]{Xu} obtained divergence to infinity and records that his
+construction was independent of theirs. See also Cheng \cite{Cheng} for
+examples in higher dimensions. With a volume lower bound, recent estimates
+include those of Xu \cite[Theorem 1.1]{XuNC} and Qin \cite[Theorem A]{Qin}.
+Under $\Ric\ge0$ in dimension three the estimate of Hu, Huang and Liu
+\cite[Theorem A]{HHL} gives
+\[
+ \Vol B(p,r)\int_{B(p,r)}R\dd V\le C r^4 .
+\]
+Dividing by the volume leaves a factor inverse to the volume ratio in the
+normalized curvature integral. Our comparison must be uniform even as this
+ratio tends to zero.
+
+Other weighted integrals arise from a minimal positive Green function $G$.
+With $b_G=(4\pi G)^{-1}$, Xu \cite[Theorem 1.2]{XuGreen} estimated the
+asymptotic integral of $R|\nabla b_G|$ on sublevel sets of $b_G$ in the
+nonparabolic case. Z.~Chen, G.~Xu and S.~Zhang \cite[Theorem 1.5]{CXP}
+obtained an asymptotic formula under maximal volume growth. Chan, Lee and
+Li \cite[\S6]{CLL} use level sets of $p$-capacitary potentials in a volume
+gap theorem. In our setting the points and values in \eqref{eq:constraints}
+vary with the application, and no Green function is required.
+
+\subsection{Weights and minimizers}
+Fix $L\ge1$. With $r_t=d_t(p(t),\cdot)$ put
+\[
+ w_t=(1+r_t/L)^{-6},\qquad w_{P,t}=w_t(1-r_t/P)_+^6 .
+\]
+For either weight $W$ take the infimum of $\int W|\nabla v|^2\dd V_t$ over
+bounded locally $H^1$ functions on $\{W>0\}$ satisfying
+\eqref{eq:constraints} almost everywhere there. In the truncated problem
+there is no boundary condition on $\{r_t=P\}$. Denote the two infima by
+$E_L(t)$ and $E_{L,P}(t)$. The pullback of $f$ supplies a feasible
+competitor at every time with a common Lipschitz bound by
+\eqref{eq:contraction}. The full weights are
+integrable by Bishop comparison.
+
+Write $B=\max_j|c_j|$. If $B=0$, the zero function suffices throughout. For
+$B>0$ we may truncate competitors to $[-B,B]$ without increasing the
+energy. Since each interval in \eqref{eq:constraints} contains its center
+$c_j\in[-B,B]$, projection to $[-B,B]$ preserves feasibility. The direct
+method on relatively compact subsets of the positive-weight domain gives
+minimizers by diagonal weak compactness, local strong $L^2$ convergence and
+lower semicontinuity. Strict convexity in the gradient makes the minimizing
+gradient unique. Indeed the energy of the midpoint of two minimizers equals
+the minimum minus one quarter of the squared weighted $L^2$ distance
+between their gradients. The same
+compactness argument applied to truncated minimizers gives
+\begin{equation}\label{eq:weightedlimit}
+ E_{L,P}(t)\uparrow E_L(t)\qquad(P\to\infty).
+\end{equation}
+Indeed the energies increase by restriction and weight comparison, and are
+bounded above by $E_L(t)$. Every local weak limit of the truncated
+minimizers is globally feasible and has full energy no larger than the
+limit of these energies.
+
+For the next estimates we fix a slice and suppress $t$. Besides $w$ and
+$w_P$ we allow a smooth full weight $W$ satisfying
+\begin{equation}\label{eq:smoothweights}
+ e^{-1}w\le W\le ew,\qquad |\nabla\log W|\le C_*/(1+r)
+\end{equation}
+for a fixed numerical $C_*$, say $100$. The exact weight $w$ satisfies the
+gradient bound almost everywhere. Unless indicated, constants $C$ in the
+proof of Proposition~\ref{prop:obstacle} depend only on its listed data and
+numerical constants. In particular they are independent of $L$ and of all
+sufficiently large $P$.
+
+\subsection{The obstacle equation}
+Let $u$ be a minimizer chosen with $|u|\le B$, and set
+\[
+ \Delta_W v=W^{-1}\diver(W\nabla v),\quad
+ d_j=d(z_j,\cdot),\quad
+ a=\max_j(c_j-\delta_j-Ad_j^2),\quad
+ h=\min_j(c_j+\delta_j+Ad_j^2).
+\]
+Here and below the centers refer to the chosen slice. Since a continuous
+feasible competitor exists, $a\le h$. The contact set is
+$\{u=a\}\cup\{u=h\}$, using the continuous
+representative justified below. We claim
+\begin{equation}\label{eq:lewy}
+ |\Delta_W u|\le C,\qquad
+ \Delta_W u=0\ \text{where }a<u<h .
+\end{equation}
+The weights are positive and locally Lipschitz on their domains. The
+comparison $\Delta d_j^2\le6$ holds distributionally. Thus
+\[
+ \Delta_W(Ad_j^2)\le 6A+2Ad_j|\nabla\log W|.
+\]
+On $\{Ad_j^2\le 2B+1\}$ the right side is bounded, since this set lies in a
+fixed ball about $p$ and we take $P$ larger than twice its radius plus two.
+For a pair of functions, a smooth convex approximation of the maximum has
+weighted Laplacian bounded below by the corresponding convex combination of
+their weighted Laplacians. Equivalently one can test the two weak
+inequalities with the nonnegative partial derivatives of the regularized
+maximum times a common nonnegative test. The extra Hessian term is
+nonnegative. Passing to the limit and iterating gives the same lower bound
+for a finite maximum. At a point where $a>-B-1$ all active terms satisfy
+$Ad_j^2<2B+1$ and the others can be discarded locally. Applying the same
+reasoning to $-h$ gives $\Delta_W a\ge-C$ on $\{a>-B-1\}$ and $\Delta_W
+h\le C$ on $\{h<B+1\}$.
+
+To prove \eqref{eq:lewy}, on a smooth relatively compact subdomain
+prescribe the trace of $u$ and minimize the energy with added penalty
+\[
+ \eps^{-1}\int W\big((a-v)_+^2+(v-h)_+^2\big)\dd V .
+\]
+The minimizer $v$ obeys $|v|\le B$ by truncation and
+$\Delta_Wv=\eps^{-1}((v-h)_+-(a-v)_+)$. Test the inequality for
+$\Delta_W(a-v)$ with $\psi=(a-v-\eps C)_+$. This function has zero trace
+since the prescribed trace is feasible. Its support lies in $\{a\ge-B\}$,
+so the lower Laplacian bound for $a$ applies by Sobolev approximation.
+Wherever $\psi>0$, one has $v<a\le h$. Consequently
+\[
+ -\int W|\nabla\psi|^2\dd V
+ \ \ge\ \int W\psi\bigl(-C+\eps^{-1}(a-v)\bigr)\dd V
+ \ =\ \eps^{-1}\int W\psi^2\dd V .
+\]
+This gives $a-v\le\eps C$. The same argument gives $v-h\le\eps C$. The two
+excesses cannot be positive together, so $|\Delta_W v|\le C$. Comparison
+with $u$ bounds the gradients in $L^2$ on the subdomain, since $W$ is
+bounded above and below there. As $\eps\downarrow0$ every weak limit is
+feasible and has energy at most that of $u$. It agrees with $u$ by
+uniqueness for the fixed trace problem and local minimality, the latter
+following by gluing along the trace. The uniform bound on $\Delta_W v$
+passes to the limit in distributions.
+
+In particular $u\in W^{2,q}_{\rm loc}$ for every finite $q$ and $u\in
+C^{1,\alpha}_{\rm loc}$ for $0<\alpha<1$. Indeed, in the ordinary Laplace
+equation the drift is locally bounded times $\nabla u$, so interior
+elliptic regularity first gives $W^{2,2}$, then $W^{2,6}$ and then the
+assertion. Using this continuous representative, downward variations
+supported in $\{u>a\}$ give $\Delta_Wu\ge0$ there. Upward variations in
+$\{u<h\}$ give $\Delta_Wu\le0$ there. This proves \eqref{eq:lewy}.
+
+At any contact with the $j$-th constraint we have
+\begin{equation}\label{eq:contact}
+ \ell:=|\nabla u|=2Ad_j .
+\end{equation}
+For an upper contact, take a smooth upper support for $d_j$ obtained by
+moving the center a short distance along a minimizing segment and adding
+the distance moved. The remaining segment is uniquely minimizing and
+nonconjugate, since in the reverse direction it ends strictly inside a
+minimizing segment. The resulting smooth upper support
+$c_j+\delta_j+A\widetilde d_j^{\,2}$ for $u$ has gradient norm $2Ad_j$. Its
+differential agrees with $du$ since $u$ is $C^1$. Lower contacts follow by
+reversing signs. At the center the squared distance is smooth.
+
+\subsection{Local estimates independent of collapse}\label{sub:local}
+The next estimate has no injectivity radius or volume hypothesis. We
+include the proof because uniformity under collapse is essential.
+
+\begin{lemma}\label{lem:localgradient}
+Let $B(x,2s)$ be a ball in a complete three-manifold with $\Ric\ge0$.
+Suppose $v\in W^{2,q}_{\rm loc}$ for all finite $q$, $|v|\le D$, and
+$|\Delta v|\le H|\nabla v|/s+J/s^2$ almost
+everywhere on this ball, with $H,J\ge0$. Then
+\begin{equation}\label{eq:localgradient}
+ \sup_{B(x,s)}|\nabla v|\le C_H(D+J)/s .
+\end{equation}
+One can subtract a constant and use the oscillation for $D$.
+\end{lemma}
+
+\begin{proof}
+We use a local version of the two-point argument of Andrews and Clutterbuck
+\cite[\S2]{AC}. Fix any point of $B(x,s)$, use it as center $o$ and rescale
+its ball of radius $s/2$ to radius one. On this closed ball $|\Delta v|\le
+H|\nabla v|+J$ in the new units. First take $v$ smooth. Write
+$r_o=d(o,\cdot)$, $M=3(D+J)>0$, $k=1+H$ and $\varphi(t)=10M
+e^{2k}(1-e^{-kt})$. The zero-data case is immediate. We claim that for
+points $z,y$ in the ball,
+\[
+ v(y)-v(z)-\varphi(d(z,y))-M\bigl(r_o(z)^2+r_o(y)^2\bigr)\le0 .
+\]
+A positive maximum would occur at distinct interior points. Write
+$d_*=d(z,y)$. The first and second derivative tests there give
+\begin{align*}
+ |\nabla v(z)|+|\nabla v(y)|&\le2\varphi'(d_*)+4M,\\
+ \Delta v(y)-\Delta v(z)&\le4\varphi''(d_*)+12M .
+\end{align*}
+For precision at cut points, replace each distance by the length of a
+variation of a chosen minimizing segment. For endpoint displacements in
+exponential coordinates, use the variation obtained by exponentiating the
+linear interpolation of those displacements in a parallel frame. The length
+is a smooth upper support at distinct endpoints. For $r_o^2$ the support
+has gradient of norm $2r_o$ and Laplacian at most $6$ by the index form
+with linear fields, with the same bounds at $o$ by smoothness of the square
+there. For the distance between $z$ and $y$ take two simultaneous parallel
+transverse variations and one variation moving the endpoints apart in the
+axial direction, each endpoint moving at unit speed. The transverse first
+variations vanish and their second variations sum to
+$-\int\Ric(\dot\gamma,\dot\gamma)\dd s \le0$. The axial variation has
+length $d_*+2t$. Since the three endpoint directions form an orthonormal
+basis at each end, summing the second derivative tests gives the second
+inequality above.
+
+Thus $-4\varphi''(d_*)-2H\varphi'(d_*)\le(12+4H)M+2J$, impossible for
+$d_*\le2$ by the choice of $\varphi$. Taking $z=o$ and letting $y\to o$
+gives the gradient bound after rescaling.
+
+For the stated regularity, smooth $v$ locally on a neighborhood of this
+closed ball, in finitely many charts with a partition of unity. The
+approximations converge in $C^1$ and obey $|\Delta v_\eps|\le H|\nabla
+v_\eps|+J+o(1)$ uniformly. Indeed in a chart the commutator of convolution
+at radius $\eps$ with the principal coefficients of $\Delta$ is bounded by
+$C\eps^{1-3/q}\|D^2v\|_{L^q}$ on smaller charts for $q>3$, by the mean
+value inequality for the coefficients and H\"older's inequality. The lower
+order errors tend to zero by $C^1$ convergence, as do the partition
+derivative terms after summing, since the partition sums to one. Uniform
+continuity of $\nabla v$ permits averaging its norm with an $o(1)$ error.
+This proves \eqref{eq:localgradient} by passage to the limit.
+\end{proof}
+
+Applying \eqref{eq:localgradient} with $|\Delta u|\le|\nabla\log
+W|\,|\nabla u|+|\Delta_Wu|$ now gives the
+bounds needed below. For a full weight,
+\begin{equation}\label{eq:decay}
+ |\nabla u|=\ell\le C/(1+r).
+\end{equation}
+Indeed \eqref{eq:lewy} applies on fixed-size balls near the contacts, and
+the equation is homogeneous on balls of radius comparable to $r$ far from
+them. For $w_P$, take radii a small fixed multiple of $\min\{1,P-r\}$, on
+which the product of the radius and $|\nabla\log w_P|$ is bounded. Then
+$|\nabla u_P|\le C/\min\{1,P-r\}$, so for $P\ge1$
+\begin{equation}\label{eq:dominating}
+ w_P|\nabla u_P|^2\le Cw .
+\end{equation}
+
+\section{Scalar curvature and the energy comparison}\label{sec:scalar}
+
+For a fixed noncompact slice we first estimate the ordinary Laplacian of
+the minimizer, including the drift from the weight. Bochner's formula will
+then control the normal Ricci curvature on the levels. To recover the
+scalar curvature we need an upper bound for the total Gauss curvature of
+each regular level. We will remove the spatial truncation and then the
+weight after comparing energies in time.
+
+\subsection{A summable bound on the drift}\label{sub:annulus}
+\begin{lemma}\label{lem:delta}
+For a full weight satisfying \eqref{eq:smoothweights}, the minimizer with
+$|u|\le B$ satisfies the unweighted estimate
+\begin{equation}\label{eq:delta}
+ \int \frac{(\Delta u)^2}{\ell}\dd V\le C .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A ratio with denominator $\ell$ is assigned value zero on $\{\ell=0\}$.
+This convention is consistent since the weak Hessian vanishes almost
+everywhere on that set by the locality of Sobolev derivatives applied to
+the first derivatives. On the contacts, $|\Delta u|\le C$ by
+\eqref{eq:lewy} and the gradient bound. Equation~\eqref{eq:contact} and
+volume comparison bound the contribution
+from each contact by a constant times
+\[
+ \int_{\{d_j\le C\}}d_j^{-1}\dd V\le C' .
+\]
+For instance the annulus $2^{-k-1}C<d_j\le 2^{-k}C$ contributes at most
+$C''2^{-2k}$. On the free set $\{a<u<h\}$ the integrand is at most
+$C\ell/(1+r)^2$. By \eqref{eq:decay} each dyadic annulus contributes at
+most a constant. To sum the contributions, we show that on suitable groups
+of scales either the volume ratio or the exterior oscillation must decay.
+
+Fix a common upper bound $D_*$ on $d_0(p,z_j)$ and set
+$s_0=3+D_*+\sqrt{2B/A}$. All contacts lie inside $B(p,s_0)$ by
+\eqref{eq:contact} and the constraints, since $Ad_j^2\le2B$ at an active
+contact. Write $s_j=2^js_0$, $V(s)=\Vol B(p,s)$, $\theta(s)=V(s)/s^3$, and
+\[
+ O(s)=\osc_{\{r\ge s\}}u\quad(s>s_0).
+\]
+\emph{Exterior maximum principle.}
+The extrema defining $O(s)$ are attained on $\{r=s\}$. For example, if
+$M_s$ is the sphere maximum, use $\eta^2(u-M_s-\eps)_+$ on $\{r>s\}$ as a
+test for the exterior weighted harmonic equation. This test vanishes near
+the sphere. The usual Cauchy inequality bounds the weighted Dirichlet
+integral of the excess where $\eta=1$ by $C B^2\int W|\nabla\eta|^2\dd V$
+for $0<\eps\le B$. Let the cutoff tend to one on larger and larger balls
+with gradients tending uniformly to zero. The right side vanishes since $W$
+is integrable. The excess is constant on each exterior component, hence
+zero by approaching the sphere along an inward minimizing segment. Let
+$\eps\downarrow0$ and argue likewise for the minimum.
+
+\emph{Two types of scales.}
+Fix a sufficiently small numerical $\delta=2^{-k}$. At each $j\ge k+3$
+distinguish the two cases
+\begin{align}
+ V(\delta s_j)&>2\delta^3 V(s_j),\label{eq:drop}\\
+ V(\delta s_j)&\le2\delta^3 V(s_j).\label{eq:chain}
+\end{align}
+The sum of $\theta(s_j)$ over indices satisfying \eqref{eq:drop} is
+bounded, because $\theta(s_{j-k})>2\theta(s_j)$ there and $\theta$ is
+nonincreasing and bounded above. Sum
+separately in residue classes modulo $k$.
+
+At an index satisfying \eqref{eq:chain}, put $s=s_j$. Any two points $x,y$
+of the sphere $\{r=s\}$ can be joined by a path of length at most $4s$ in
+$\{\delta s/2\le r\le4s\}$. Apply \eqref{eq:segment} to $B(x,s/4)$ and
+$B(y,s/4)$ with the indicator of $B(p,\delta s)$. Each endpoint ball has
+volume at least a fixed multiple of $V(s)$ by comparison. The average
+length spent in $B(p,\delta s)$ is therefore at most $C s V(\delta
+s)/V(s)\le C\delta^3s$. Choose $\delta$ small enough that this is less than
+$\delta s/2$. Some segment avoids $B(p,\delta s/2)$, since entering this
+smaller ball from either endpoint would already cost $\delta s/2$ inside
+the larger one. Appending minimizing segments to $x$ and $y$ gives the
+path. The bound $r\le4s$ follows by
+measuring from the nearer end of the path.
+
+\emph{Oscillation along the path.}
+We next verify the uniform contraction
+\begin{equation}\label{eq:osc}
+ O(s)\le\rho\, O(\delta s/4),\qquad 0<\rho<1 ,
+\end{equation}
+at such scales. Suppose the larger oscillation on the right is positive.
+Subtract the infimum of $u$ on $\{r\ge\delta s/4\}$ and divide by this
+oscillation, producing $0\le v\le1$ there. The weighted equation is
+homogeneous on this exterior. If $\max_{\{r=s\}}v\le1/2$ the claim follows.
+Otherwise join a sphere maximum to a sphere minimum by the path just
+constructed. Put $a_*=\delta s/32$. On every ball $B(z,2a_*)$ centered
+along the path we have $|\nabla\log W|\le H/a_*$ for a numerical $H$. By
+\eqref{eq:localgradient} there is a fixed $0<\eta<1/4$ such that $v\ge1/4$
+on the ball of radius $\eta a_*$ at the starting point.
+
+We propagate this lower bound by radial comparison. If $v\ge c>0$ on
+$B(z,\eta a_*)$, compare $v$ on $\eta a_*<d=d(z,\cdot)<2a_*$ with
+$c\beta(d)$, where for an integer $n>1+2H$ we put
+\[
+ \beta(d)=\frac{d^{-n}-(2a_*)^{-n}}{(\eta a_*)^{-n}-(2a_*)^{-n}} .
+\]
+Since $\Delta_W d\le 2/d+H/a_*$ distributionally and $\beta'<0$,
+\[
+ \Delta_W\beta(d)
+ \ge \beta''(d)+\beta'(d)(2/d+H/a_*)\ge0 ,
+\]
+the last sign following from $n-1-Hd/a_*>0$. The chain rule here uses
+$|\nabla d|=1$ almost everywhere and follows by testing distance comparison
+with $-\beta'(d)$ times a nonnegative test. Testing the subsolution
+inequality for $c\beta(d)-v$ with $(c\beta(d)-v-\eps)_+$, compactly
+supported in the annulus, gives $v\ge c\beta(d)$ on letting
+$\eps\downarrow0$. Hence $v\ge c\beta(a_*)$ on $B(z,a_*)$, and $\beta(a_*)$
+is a fixed positive number. Subdivide the path into at most $\lceil
+8s/a_*\rceil+1$ pieces of length at most $a_*/2$. Each next ball of radius
+$\eta a_*$ lies inside the preceding ball of radius $a_*$. This yields a
+uniform positive lower bound at the sphere minimum, proving \eqref{eq:osc}.
+
+\emph{Summation.}
+The sum of $O(s_{j-2})$ over indices satisfying \eqref{eq:chain} is
+therefore bounded. Indeed in each residue class modulo $k+4$, for two
+successive selected indices $i<j$ one has $O(s_{j-2})\le O(s_i)$ and
+$O(s_j)\le\rho O(s_{j-k-2})\le\rho O(s_i)$. The first term in each class is
+at most $2B$ and the others are bounded by a geometric series. On $s_j\le
+r\le 2s_j$, applying Lemma~\ref{lem:localgradient} with radius $s_j/4$
+after subtracting a constant gives $\ell\le C O(s_{j-2})/s_j$. Hence
+\[
+ \int_{\{s_j\le r\le 2s_j\}}\frac{\ell}{(1+r)^2}\dd V
+       \le C\theta(s_j)O(s_{j-2}).
+\]
+Summing with the volume bound for \eqref{eq:drop} and the oscillation bound
+for \eqref{eq:chain} proves \eqref{eq:delta}, since the remaining bounded
+region $r<s_{k+3}$ is handled by $\ell\le C/(1+r)$ on the free set.
+\end{proof}
+
+\subsection{Curvature on the level surfaces}\label{sub:stern}
+
+Stern \cite{Stern} combined Bochner's formula and Gauss--Bonnet for
+circle-valued harmonic maps. Munteanu and Wang \cite[Lemma 1.5 and \S1]{MW}
+used the level-set identity for general smooth functions to estimate scalar
+curvature integrals. Here the obstacles control the number of level
+components, while Lemma~\ref{lem:delta} controls the error from $\Delta u$.
+
+\begin{proposition}\label{prop:curvenergy}
+For $w=(1+r/L)^{-6}$ the minimizer $u$ satisfies
+\begin{equation}\label{eq:curvenergy}
+ \int R|\nabla u|^2\dd V\le C ,
+\end{equation}
+uniformly in $L\ge1$, with $C$ as in Proposition~\ref{prop:obstacle}.
+\end{proposition}
+
+\begin{proof}
+First suppose that the full weight $W$ is smooth and satisfies
+\eqref{eq:smoothweights}.
+
+\emph{Normal Ricci curvature.}
+On $\{\ell>0\}$ let $n=\nabla u/\ell$, and write $\Sigma$ for the level
+through a point. The following identities
+hold almost everywhere on this set. Put
+\[
+ Q=|\nabla^2u|^2-|\nabla \ell|^2
+   =\ell^2|\mathrm{II}_\Sigma|^2+|\nabla_\Sigma \ell|^2 .
+\]
+Here $\mathrm{II}_\Sigma$ is initially understood pointwise as the
+tangential block of $\nabla^2u$ divided by $\ell$, up to sign. The identity
+follows by separating the normal row and column of the Hessian. Put $Q=0$
+almost everywhere on $\{\ell=0\}$. We will use
+\begin{equation}\label{eq:boch}
+ \int_{\ell>0}\left(\frac{Q}{\ell}+\Ric(n,n)\ell\right)\dd V\le C .
+\end{equation}
+In fact, with $\ell_\eps=(\ell^2+\eps^2)^{1/2}$ and $\eta$ a compactly
+supported cutoff, the integrated Bochner identity is
+\begin{align*}
+ &\int \frac{\eta^2}{\ell_\eps}
+ \left(|\nabla^2u|^2-|\nabla \ell_\eps|^2+
+ \Ric(\nabla u,\nabla u)-(\Delta u)^2+
+ \frac{\ell^2}{\ell_\eps^2}\Delta u\,u_{nn}\right)\dd V\\
+ &\qquad=-2\int\eta\langle\nabla\eta,\nabla \ell_\eps\rangle\dd V
+   +2\int\frac{\eta\Delta u}{\ell_\eps}
+        \langle\nabla\eta,\nabla u\rangle\dd V .
+\end{align*}
+Here $u_{nn}=\nabla^2u(n,n)$ on the regular set and is set to zero
+elsewhere. The formula follows by integration by parts in the $\nabla\Delta
+u$ term and by smooth local $W^{2,q}$ approximation. More explicitly, the
+cross term from differentiating $1/\ell_\eps$ uses
+$\langle\nabla\ell_\eps,\nabla u\rangle=\ell^2 u_{nn}/\ell_\eps$. For fixed
+$\eps>0$ all terms pass to the limit under this approximation, since
+$\ell^2u_{nn}=\nabla^2u(\nabla u,\nabla u)$. To bound the last two terms in
+parentheses set $\theta=\ell^2/\ell_\eps^2$.
+Since $|u_{nn}-\Delta u|\le\sqrt{2Q}$,
+\[
+ -(1-\theta)(\Delta u)^2+\theta\Delta u(u_{nn}-\Delta u)
+ \ge-2(\Delta u)^2-Q/2 .
+\]
+Also $|\nabla^2u|^2\le C(Q+(\Delta u)^2)$ and $|\nabla \ell_\eps|\le
+\ell|\nabla^2u|/\ell_\eps$. By Young's inequality we obtain
+\[
+ \int\eta^2\frac{Q+\Ric(\nabla u,\nabla u)}{\ell_\eps}\dd V
+ \le C\int\eta^2\frac{(\Delta u)^2}{\ell_\eps}\dd V
+      +C\int|\nabla\eta|^2 \ell\dd V .
+\]
+Take $\eta$ equal to one on $B(p,s)$, supported in $B(p,2s)$, with gradient
+bounded by $C/s$. Lipschitz cutoffs suffice. The last integral is bounded
+independently of large $s$ by $\ell\le C/(1+r)$ and Bishop comparison. Now
+\eqref{eq:boch} follows by \eqref{eq:delta} and Fatou's lemma.
+
+\emph{Regularity of the levels.}
+Critical values at contacts belong to the finite set $\{c_j\pm\delta_j\}$
+by \eqref{eq:contact}. On the free set $u$ is smooth by the smoothness of
+the weight. Sard's theorem therefore shows that almost every value is
+regular. For almost every such value the level is a properly embedded $C^1$
+surface with local $W^{2,q}$ graphs for a fixed $q>3$, smooth outside a
+compact set. To see the Sobolev assertion, use $u$ as one coordinate in
+countably many submersion charts. The local inverses are $C^1\cap W^{2,q}$
+by the chain rule on smaller relatively compact charts, and slicing gives
+the assertion. In particular their second fundamental forms agree almost
+everywhere with the tangential Hessian divided by $\ell$ up to a sign.
+
+\emph{Counting components.}
+For a nonempty regular level $\{u=s\}$, every component of $\{u>s\}$
+contains a lower contact. Otherwise $\Delta_W u\ge0$ there. Use
+$(u-s-\eps)_+$ on this component, extended by zero and multiplied by the
+square of a large cutoff, in this inequality. The integrability of $W$ and
+the argument for the exterior maximum principle give zero gradient for the
+positive part. The component has a boundary point at level $s$ because the
+level is nonempty and the ambient slice is connected. Hence the positive
+part vanishes for every $\eps>0$, a contradiction. At a lower contact for
+index $j$, a minimizing segment to $z_j$ stays in the strict superlevel
+because the particular function $c_j-\delta_j-Ad_j^2$ increases along it
+towards $z_j$ and $u$ dominates that function. Thus there are at most $m$
+superlevel components. The corresponding
+sublevel assertion follows by changing signs.
+
+We claim that the level has at most $2m+2$ connected components. This also
+accounts for nonseparating components. Indeed choose any finite collection
+of them. The dual graph has as vertices the complementary regions of their
+union and as edges the chosen two-sided surfaces. It is connected and has
+at most $2m$ vertices. Deleting fewer surfaces can only merge complementary
+regions, as every open region meets the complement of the whole regular
+level. The graph has first Betti number at most $b_1(N_t;\R)$. To see this,
+use disjoint collars with variable widths for the selected closed embedded
+components. Take closed collars inside slightly larger ones, of width at
+most one, so that their inclusions are proper. Map the collars across the
+corresponding edges and the remaining parts to vertices. Every graph cycle
+lifts up to homotopy to a loop, by joining successive crossings in the
+complementary regions and retracting the half collars there. Finally
+$b_1(N_t;\R)\le3$ by the packing argument of Milnor \cite{Milnor}. If $j$
+based loops have independent real homology classes, products of their
+powers in a fixed order with exponents from $1$ to $H$ give $H^j$ distinct
+deck translates of a point within distance $C H$ on the universal cover.
+Disjoint small isometric balls there and Bishop comparison imply $j\le3$.
+Consequently the number of edges is at most $(2m)-1+3=2m+2$ for every
+finite selection.
+
+\emph{Total Gauss curvature.}
+The Gauss equation is
+\begin{equation}\label{eq:gausslevel}
+ R=2\Ric(n,n)+2K_\Sigma-2\det\mathrm{II}_\Sigma .
+\end{equation}
+Thus $K_\Sigma^-\le\Ric(n,n)+|\det\mathrm{II}_\Sigma|$, since $R\ge0$. As
+$\ell|\det\mathrm{II}_\Sigma|\le Q/(2\ell)$, \eqref{eq:boch} and coarea
+imply that the negative part of $K_\Sigma$ is integrable on almost every
+regular level. Each component is closed in the complete ambient manifold,
+and the intrinsic metric induces the surface topology. Thus an intrinsic
+Cauchy sequence has an ambient limit on the component and converges
+intrinsically in a local graph chart. On each such complete component we
+have $\int K_\Sigma\dd A\le4\pi$. For a smooth component this follows from
+Gauss--Bonnet in the compact case and the Huber and Cohn--Vossen theorem in
+the noncompact case \cite[the theorem following Theorem 1.1]{BC}. A
+nonorientable component can first be lifted to its orientation cover.
+
+For the stated regularity the same conclusion follows by compactly
+supported smoothing. Fix a level for which the graph regularity and the
+negative-curvature bound both hold. Its nonsmooth part is contained in a
+compact set, because all contacts are in a fixed closed ball and the level
+is proper. On a relatively compact neighborhood of this part of the level
+choose a smooth transverse vector field, for instance by approximating
+$\nabla u$ uniformly. Smooth the defining function in $C^1$ there, using a
+cutoff where it is already smooth. The flow of the transverse field
+identifies the original level with a graph over the resulting nearby smooth
+level. The graph function is $C^1\cap W^{2,q}$ and can be approximated in
+both norms by smooth functions fixed off a compact set. Use a cutoff in the
+smooth overlap so that all the graphs coincide outside the chosen
+neighborhood. For large indices the graphs remain embedded by $C^1$
+convergence on this compact part. The induced metrics, pulled back to the
+same surface, are uniformly equivalent, hence complete. The second
+fundamental forms converge in $L^q$ on the modified compact part, so the
+Gauss equation gives convergence of curvature integrals there. This proves
+the same upper bound on the original component.
+
+In particular coarea, the component bound and $|u|\le B$ give
+\[
+ \int K_\Sigma^+ \ell\dd V
+ \ \le\ 2B\cdot 4\pi(2m+2)+\int K_\Sigma^- \ell\dd V \ \le\ C ,
+\]
+where the integrands are set to zero on $\{\ell=0\}$. Integrating
+\eqref{eq:gausslevel} against $\ell$ now yields $\int R\ell\dd V\le C$.
+Using \eqref{eq:decay} we obtain
+\[
+ \int R\ell^2\dd V\le\|\ell\|_\infty\int R\ell\dd V\le C .
+\]
+This proves \eqref{eq:curvenergy} for smooth full weights.
+
+\emph{Removal of the smoothing of the weight.}
+For $w$ itself approximate $\log w$ uniformly to within $1/j$ by smooth
+functions with gradients bounded by $C_*/(1+r)$. For example, mollify in a
+locally finite system of precompact charts of diameter less than one and
+bounded metric ratio, and use a smooth partition of unity. On the chart
+with index $a$ take the local error small enough that its product with the
+partition gradient is at most $2^{-a}/(1+r)$. This is possible since the
+chart is precompact, and the original local Lipschitz bound controls the
+gradients of the mollifications. For the exponentiated weights the
+preceding estimates are uniform. The minimizers have subsequences
+converging in $C^1_{\rm loc}$ by the local estimates and elliptic
+regularity. Lower semicontinuity and comparison with a minimizer for $w$
+show that every limit minimizes for $w$. Its gradient is unique. Fatou's
+lemma gives \eqref{eq:curvenergy} as claimed. All smoothing has been
+performed on a fixed slice.
+\end{proof}
+
+\subsection{Passage through time}
+\begin{proof}[Proof of Proposition~\ref{prop:obstacle}]
+Fix $L$ and a sufficiently large $P$. Write $u_{P,t}$ for a minimizer with
+weight $w_{P,t}$. For $s<t$ the image of $\{r_s<P\}$ lies in $\{r_t<P\}$.
+The weight increases along its image, and the time-$t$ minimizer pulls back
+to a feasible function on the earlier ball. For sufficiently small
+$\tau=t-s$ we claim, with $C_P$ allowed to
+depend on $L$ and the spacetime, that
+\begin{equation}\label{eq:variation}
+ E_{L,P}(t)-E_{L,P}(s)
+ \ge -\tau J_P(t)-C_P\tau^2 ,
+ \qquad J_P(t)=\int_{r_t<P}w_{P,t}R|\nabla u_{P,t}|^2\dd V_t .
+\end{equation}
+Write $U_s=\{r_s<P\}$ and hold $v=u_{P,t}\circ F_{s,t}$ fixed on $U_s$. For
+$s\le \tau'\le t$ put $g(\tau')=F_{s,\tau'}^*g_{\tau'}$ on this domain and
+write $Q_{\tau'}(dv)=|dv|_{g(\tau')}^2 dV_{g(\tau')}$. Discarding the
+integral outside $F_{s,t}(U_s)$, decreasing the terminal weight to
+$w_{P,s}$, and using $v$ as a competitor give
+\[
+ E_{L,P}(t)-E_{L,P}(s)
+ \ge\int_{U_s} w_{P,s}\bigl(Q_t(dv)-Q_s(dv)\bigr).
+\]
+In these coordinates the first variation is
+\[
+ \partial_t\bigl(|dv|^2\dd V_t\bigr)
+   =\bigl(2\Ric(\nabla v,\nabla v)-R|\nabla v|^2\bigr)\dd V_t
+\]
+at fixed $v$. Taylor expand at $t$, where $v$ in terminal coordinates is
+$u_{P,t}$. Discard the nonnegative Ricci term and enlarge the remaining
+curvature integral to the entire time-$t$ ball with its larger weight. The
+second-order error is bounded by a constant times $(t-s)^2 E_{L,P}(t)$ by
+smoothness on the compact tube \eqref{eq:tube}. The energies are bounded
+for fixed $P$ by using the pulled-back Lipschitz competitor. The same
+metric comparison gives finite energy for the pullback of $u_{P,t}$ even at
+the edge of the earlier ball. No derivative
+of the weight or boundary term is needed.
+
+For fixed $P$, $J_P$ is bounded by a constant depending on the compact
+tube. Thus $E_{L,P}(t)+C'_P t$ is nondecreasing, by applying
+\eqref{eq:variation} on short intervals and subdividing. Put
+$D_P(t)=\max\{-E_{L,P}'(t),0\}$ at differentiability times and zero
+elsewhere. Taking left difference quotients and using that a nondecreasing
+function increases by at least the integral
+of its almost everywhere derivative gives
+\begin{equation}\label{eq:acvariation}
+ 0\le D_P(t)\le J_P(t),\qquad
+ E_{L,P}(b)-E_{L,P}(0)\ge-\int_0^b D_P(t)\dd t .
+\end{equation}
+
+Take $P\to\infty$ through the integers. At every fixed time the gradients
+of the truncated minimizers converge locally uniformly to the gradient of a
+minimizer for $w_t$. This follows by the local elliptic estimates,
+\eqref{eq:weightedlimit} and uniqueness of the minimizing gradient. Indeed
+the coefficients are uniformly bounded on each fixed compact set for large
+$P$, and the local $W^{2,q}$ estimates apply there. For almost every $t$,
+\eqref{eq:scalarmass} and \eqref{eq:dominating} allow dominated convergence
+in space, giving
+\[
+ \limsup_{P\to\infty}D_P(t)
+ \le\lim_{P\to\infty}J_P(t)
+ =\int_{N_t} w_t R|\nabla u_t|^2\dd V_t\le C
+\]
+by \eqref{eq:curvenergy}. Further, $D_P(t)\le C\int_{N_t} w_t R\dd V_t$,
+with an integrable right side independent of $P$ by \eqref{eq:scalarmass}.
+The functions $D_P$ are measurable by construction. In particular there is
+no need to choose the minimizers measurably in time. The common majorant is
+measurable by integration in flow boxes and exhaustion. The reverse Fatou
+inequality in \eqref{eq:acvariation} now gives
+\[
+ E_L(0)\le E_L(b)+Cb\le\int_{N_b}|\nabla f|^2\dd V_b+Cb .
+\]
+The majorant in the passage to the limit could depend on $L$ and the
+spacetime. The constant in the last display comes only from
+\eqref{eq:curvenergy} and is uniform for $L\ge1$.
+
+Finally take $L\to\infty$. By \eqref{eq:decay} the time-zero minimizers
+have a common global Lipschitz bound, since one may integrate along
+minimizing segments. They also satisfy $|u|\le B$. Local compactness and
+lower semicontinuity, first on bounded sets where $w_0\to1$ uniformly and
+then by exhaustion, give a feasible Lipschitz limit $u$ with
+\eqref{eq:obstacle}.
+\end{proof}
+
+\section{A limiting map at infinity}\label{sec:limit}
+
+Return to the case of Lemma~\ref{lem:oneend}, with $[0,b]$ chosen as in
+Proposition~\ref{prop:noncompact}. We argue by contradiction. Failure of
+surjectivity at arbitrarily small times will give a map between two limits
+at infinity. We will show that it preserves distances on the closed subset
+seen by terminal volume. We use pointed Gromov--Hausdorff convergence,
+allowing the dimensions of the limits to drop. A \emph{limit at infinity}
+below is a pointed limit of $(N_0,D_i^{-1}d_0,p)$ with $D_i\to\infty$. The
+spatial metric tensor is scaled by $D_i^{-2}$.
+
+\subsection{Choice of scales}
+By Bishop--Gromov doubling and Gromov compactness, every sequence of scales
+tending to infinity has a subsequence with a pointed limit.
+
+\begin{lemma}\label{lem:scales}
+There exists a sequence $D_i\to\infty$ whose pointed limit $X$ is neither a
+line nor a half-line based at an interior point.
+\end{lemma}
+
+\begin{proof}
+If any limit is neither a line nor a half-line, we are done. If some limit
+is a half-line with base at a finite distance from its endpoint, further
+rescaling it by factors $1/j$ and taking a diagonal sequence of the
+original spaces gives the half-line based at its endpoint.
+
+It remains to exclude the possibility that all limits are lines. Fix a ray
+$\gamma$ from $p$. Were all limits lines, for every sufficiently large
+$r=d_0(p,x)$ the continuous function
+\[
+ x\longmapsto \frac{d_0(x,\gamma(r))}{r}
+\]
+would lie in $[0,1/3]\cup[5/3,2]$. Indeed on any sequence violating this,
+rescaling by the corresponding radii gives two points at unit distance from
+the base of a line whose distance apart is neither zero nor two. Both
+alternatives occur arbitrarily far out. For the second, approximate the
+unit point opposite the limit of $\gamma(D_i)$ on a line limit. The
+approximating radii are $D_i+o(D_i)$, so moving along $\gamma$ to those
+radii changes the ratio by $o(1)$. This separates the exterior of a compact
+ball into two relatively open and closed unbounded sets. Enclosing the ball
+in a compact smooth domain with finitely many boundary components then
+gives at least two ends, a contradiction. Indeed the complement of the
+domain has only finitely many components, so each of the two unbounded sets
+contains an unbounded component there.
+\end{proof}
+
+\subsection{A sequence with definite loss of distance}
+Suppose there are times $b_i\downarrow0$ for which $F_{0,b_i}$ is not onto.
+Join $p(b_i)$ to a point outside its image by a minimizing segment and
+follow the segment up to its first exit. The part before exit pulls back to
+a curve escaping every compact subset of $N_0$. Otherwise a convergent
+subsequence would put the first exit point in the open image. The distance
+of its image from $p(b_i)$ is bounded by the segment length $H_i<\infty$.
+
+Choose successively a subsequence of the scales in Lemma~\ref{lem:scales},
+still denoted $D_i$, so that $D_i>4H_i$ and $D_i\to\infty$. The curve
+crosses the initial sphere of radius $D_i$ at a point $x_i$. By continuity
+along its worldline there exists $0<t_i\le b_i$ such that
+\begin{equation}\label{eq:loss}
+ d_0(p,x_i)=D_i,\qquad
+ d_{t_i}(p(t_i),F_{0,t_i}(x_i))=D_i/2 .
+\end{equation}
+The crossing point is chosen separately at each scale. We need no distance
+estimate outside the initial sphere.
+
+Set
+\[
+ \begin{aligned}
+ X_i&=(N_0,D_i^{-1}d_0,p),&
+ \mu_i&=V_0(D_i)^{-1}dV_0,\\
+ Y_i&=(N_{t_i},D_i^{-1}d_{t_i},p(t_i)),&
+ \nu_i&=V_0(D_i)^{-1}dV_{t_i},\qquad F_i=F_{0,t_i}.
+ \end{aligned}
+\]
+Denote the two basepoints by $p_i,q_i$. In these spaces all gradients and
+distances use the rescaled metrics. The ratio between rescaled Riemannian
+volume and the indicated normalized measure
+is $v_i=V_0(D_i)/D_i^3$ for both spaces.
+
+For any fixed bounds on the data in Proposition~\ref{prop:obstacle} in
+rescaled units, a feasible terminal function $f_i$ as in that proposition
+gives an initial feasible function $u_i$ with
+\begin{equation}\label{eq:scaled}
+ \int_{X_i}|\nabla u_i|^2\dd\mu_i
+ \le\int_{Y_i}|\nabla f_i|^2\dd\nu_i+C\,\frac{t_iD_i}{V_0(D_i)} .
+\end{equation}
+Indeed the parabolically rescaled flow has time length $t_i/D_i^2$, and
+both energies are divided by $v_i$. In particular the error constant is
+independent of the rescaled spacetime, even though the auxiliary bound
+\eqref{eq:scalarmass} need not be uniform in these units. The error tends
+to zero by \eqref{eq:rayvolume}. This is where the linear lower volume
+growth suffices even when $v_i\to0$.
+
+The normalization uses only the initial volume. Before taking a measured
+limit we must make sure that the terminal
+mass in a bounded ball does not vanish.
+
+\begin{lemma}\label{lem:mass}
+There are constants $c,C>0$ independent of
+$i$ for all sufficiently large $i$ such that
+\[
+ c\le\nu_i(B(q_i,1))\le C .
+\]
+\end{lemma}
+\begin{proof}
+The upper bound is \eqref{eq:volume}. For the lower bound use
+$f_i=(1/2-d_{Y_i}(q_i,\cdot))_+$. Use the two centers $p_i,x_i$ with values
+$1/2,0$ respectively. Take $\delta_j=1/32$ and $A=8$. By \eqref{eq:loss}
+the center values equal the values of $f_i$ at the images. The constraints
+hold because $f_i$ is $1$-Lipschitz and $d\le\delta_j+Ad^2$. At time zero
+any feasible $u_i$ has a gap of at least $1/4$ between its values on the
+two balls of radius $1/16$ about the centers. Indeed on either ball the
+deviation from the prescribed value is at most $1/32+8/16^2=1/16$. Both
+have $\mu_i$-measure bounded below by comparison with $B(p_i,1)$. Apply
+\eqref{eq:poincare} on $B(p_i,2)$ with measure $\mu_i$, and then
+Cauchy--Schwarz and doubling. This bounds the left side of
+\eqref{eq:scaled} below by a fixed positive number. The terminal energy is
+at most $\nu_i(B(q_i,1))$, which proves the lemma.
+\end{proof}
+
+\subsection{The part detected by terminal volume}
+After passage to a subsequence we have pointed measured convergence
+\[
+ (X_i,\mu_i)\longrightarrow (X,p_\infty,\mu),\qquad
+ (Y_i,\nu_i)\longrightarrow (Y,q_\infty,\nu).
+\]
+Both limits are proper unbounded geodesic spaces. Unboundedness follows by
+taking limits of rays. Both measures are locally finite with full support
+by comparison and Lemma~\ref{lem:mass}. We use the standard realization of
+pointed convergence in common metric spaces for the sources and for the
+targets separately. Equivalently one can take isometric realizations on
+successively larger bounded sets and use a diagonal sequence. The measure
+compactness used here follows from local mass bounds and weak compactness
+in these realizations. On bounded sets, convergence of continuous functions
+will mean convergence of their values along every convergent sequence. This
+suffices for passage to the limit in integrals with continuous cutoffs. We
+take the common realizations with the union of the bounded balls relatively
+compact, as provided by pointed convergence. Indeed, after extending the
+limiting function continuously in the common realization, convergence to
+the extension is uniform on bounded sets by sequential compactness. The
+same observation applies on products.
+
+All positive-radius spheres have measure zero. Indeed the comparison bound
+for the mass between radii $a$ and $b$ is $(1-(a/b)^3)$ times the mass of
+the larger ball. Pass to limits at continuity radii and let $a,b$ approach
+the given radius. There are no atoms either, since a singleton lies on a
+positive-radius sphere about another point. In particular ball masses
+converge also for moving centers and
+positive radii converging to a positive radius.
+
+The maps $F_i$ are pointed and $1$-Lipschitz. By taking limits on countable
+dense sets and using equicontinuity, we obtain a pointed $1$-Lipschitz map
+$F:X\to Y$ such that $F_i(a_i)\to F(a)$ whenever $a_i\to a$. We may take
+$x_i\to x_*$ in \eqref{eq:loss}, so
+\begin{equation}\label{eq:losslimit}
+ d_X(p_\infty,x_*)=1,\qquad d_Y(q_\infty,F(x_*))=1/2 .
+\end{equation}
+
+Define the \emph{surviving volume} $\sigma_i$ on $X_i$ by
+$\sigma_i(E)=\nu_i(F_i(E))$ for Borel sets $E$. This makes sense because
+$F_i$ is a homeomorphism onto an open set. It counts only terminal volume
+carried by labels in $E$. By \eqref{eq:contraction}, $\sigma_i\le\mu_i$.
+Pass to a locally weak limit $\sigma\le\mu$ and put $S=\supp\sigma$.
+
+\begin{proposition}\label{prop:survival}
+One has $F_\#\sigma=\nu$, $p_\infty\in S$, and $F|_S:S\to Y$ is a
+surjective isometry with the distance on $S$ inherited from $X$.
+\end{proposition}
+
+\begin{proof}
+\emph{Radial distances.}
+For initial points of $B(p_i,A)$, $A\ge1$, all their images up to time
+$t_i$ lie within unscaled radius $AD_i$. By \eqref{eq:contraction},
+terminal volume on these labels is bounded by their volume at every
+intermediate time. Thus \eqref{eq:W}, \eqref{eq:volume} and doubling give
+\begin{align}
+ &\int_{B(p_i,A)}
+ \bigl(d_{X_i}(p_i,z)-d_{Y_i}(q_i,F_i(z))\bigr)\dd\sigma_i(z)
+ \notag\\
+ &\qquad\le \frac{1}{D_i V_0(D_i)}
+   \int_0^{t_i}\int_{B_s(p(s),AD_i)} W_p\dd V_s\dd s
+ \le C_A\,\frac{t_i}{D_i}.\label{eq:radloss}
+\end{align}
+All changes of variables here use open embeddings and nonnegative
+integrands. Local Lipschitz continuity in time permits integration along
+each worldline, with the regular-pair derivative formula holding almost
+everywhere by Fubini. Passing to the limit in \eqref{eq:radloss}, with
+compactly supported cutoffs, gives
+\begin{equation}\label{eq:radialS}
+ d_X(p_\infty,z)=d_Y(q_\infty,F(z))\quad(z\in S).
+\end{equation}
+
+\emph{Accounting for all terminal volume.}
+We must also account for terminal points without initial labels and for
+mass from arbitrarily large initial distances. Every point of
+$B(q_i,A)\setminus F_i(B(p_i,2A))$ traverses, backwards, the entire
+unscaled radial interval $[AD_i,2AD_i]$. For points without initial labels
+this follows from \eqref{eq:tube} and backward continuation. A point with
+an initial label outside the doubled ball has initial radius at least
+$2AD_i$, which gives the same conclusion. For a fixed intermediate time
+$s$, those terminal points which have a label then form the intersection of
+this set with the open image of $N_s$. Pulling their volume back to time
+$s$ only increases the available measure if we replace it by
+$dV_s/V_0(D_i)$. Integrating the speed while the label is in that radial
+interval therefore gives
+\begin{equation}\label{eq:new}
+ \nu_i\bigl(B(q_i,A)\setminus F_i(B(p_i,2A))\bigr)
+ \le \frac{\int_0^{t_i}\int_{B_s(p(s),2AD_i)}W_p\dd V_s\dd s}
+          {AD_i V_0(D_i)}
+ \le C_A \frac{t_i}{D_i}.
+\end{equation}
+The set of defined backward labels is relatively open in time and terminal
+position, so this integration is over a measurable set. In particular, by
+Fubini, the exceptional cut locus times have measure zero for almost every
+terminal point on its interval of definition. For a continuous test
+supported in $B(q_\infty,A)$, insert a source cutoff equal to one on
+$B(p_i,2A)$ and zero outside $B(p_i,3A)$. For definiteness take tests with
+support a positive distance from the sphere, extended continuously with
+that margin in a common realization. Estimate~\eqref{eq:new} makes the
+error tend to zero. The cutoff can be removed in the limit by
+\eqref{eq:radialS}. Thus $F_\#\sigma=\nu$.
+
+\emph{Pairwise distances.}
+For two initial labels in $B(p_i,A)$ the amount of distance lost above a
+threshold $h>0$ is
+\[
+ L_i(z,z')=(d_{X_i}(z,z')-h)_+
+              -(d_{Y_i}(F_i(z),F_i(z'))-h)_+ .
+\]
+Arguing as in \eqref{eq:radloss} with
+product measures and \eqref{eq:Wpair} gives
+\[
+ 0\le\int_{B(p_i,A)^2} L_i\dd(\sigma_i\otimes\sigma_i)
+ \le C_{A,h}\frac{t_i}{D_i^2}.
+\]
+Indeed the unscaled length loss above $hD_i$ is the time integral of
+$\mathbf1_{\{d_s>hD_i\}}W$, including for pairs whose final distance falls
+below the threshold. Passing to the limit with a product of interior
+cutoffs, then increasing $A$ and letting $h\downarrow0$, proves distance
+equality on $S\times S$, since the limiting nonnegative continuous
+difference vanishes on the support of the product measure.
+
+The image $F(S)$ is closed by completeness of $S$ and distance
+preservation, and has full measure in $Y$. Hence it is all of $Y$. In
+particular $q_\infty$ has a preimage in $S$, which must be $p_\infty$ by
+\eqref{eq:radialS}.
+\end{proof}
+
+\section{Energy concentration and rigidity}
+\label{sec:final}
+
+The support $S$ could a priori be a proper subset of $X$. A truncated
+distance function on $Y$ has a pullback whose values on $S$ agree with an
+ambient distance profile. We first bound the energy needed to approximate
+this pullback. We then show that its values on $S$ alone require the entire
+energy bound. To obtain the lower energy bound we work on the smooth
+approximating manifolds, where the Laplacian of a distance function is a
+measure away from its center.
+
+\begin{lemma}\label{lem:flat}
+The map $F$ is locally constant on $X\setminus S$.
+\end{lemma}
+
+\begin{proof}
+Fix $z\in S$, $y=F(z)$ and $a>0$. Choose
+$z_i\to z$ and set $y_i=F_i(z_i)$. Consider
+\[
+ f_i=(a-d_{Y_i}(y_i,\cdot))_+,\qquad
+ U=(a-d_Y(y,F(\cdot)))_+ .
+\]
+\emph{Approximation from terminal data.}
+We first produce Lipschitz functions $u_i$ on $X_i$ converging locally
+uniformly to $U$ in the sense of the given convergences and satisfying
+\begin{equation}\label{eq:upper}
+ \limsup_i\int_{X_i}|\nabla u_i|^2\dd\mu_i
+ \le \nu(B(y,a))=\sigma(B(z,a)).
+\end{equation}
+Here and below balls specified by a center in $X$ have the ambient distance
+of $X$. At approximation stage $j$ take $\delta=1/j$, $A=1/(4\delta)$ and a
+$\delta$-net in $B(p_i,j)$, with centers there and uniformly bounded
+cardinality for fixed $j$ by doubling. Prescribe the values
+$c_k=f_i(F_i(z_{ik}))$ at these centers $z_{ik}$, with slack $\delta$ in
+\eqref{eq:constraints}. Since $d\le\delta+Ad^2$, the terminal $f_i$ is
+feasible. The initial function from \eqref{eq:scaled} differs from
+$f_i\circ F_i$ by at most $\delta+A\delta^2+\delta$ on $B(p_i,j)$. Its
+energy is at most $\nu_i(B(y_i,a))+C_jt_iD_i/V_0(D_i)$. For fixed $j$ both
+the number of constraints and their distances from $p_i$ are bounded
+uniformly, so $C_j$ is independent of $i$. We may choose increasing
+integers $i_j$ so that for all $i\ge i_j$ this error is at most $1/j$.
+Using stage $j$ on $i_j\le i<i_{j+1}$ makes the error tend to zero. This
+proves \eqref{eq:upper}, using Proposition~\ref{prop:survival} and
+convergence of ball masses.
+
+\emph{Energy on the coincidence set.}
+Let $\xi_i=|\nabla u_i|^2\mu_i$ and take any locally weak limit $\xi$ on
+$X$, passing to a subsequence. Then $\xi(X)\le\sigma(B(z,a))$. We claim
+\begin{equation}\label{eq:lower}
+ \xi\ \ge\ \mu\big|_{S\cap B(z,a)} .
+\end{equation}
+On $S\cap B(z,a)$ we have $U=a-d_X(z,\cdot)$ by
+Proposition~\ref{prop:survival}. Put $h_i=a-d_{X_i}(z_i,\cdot)$ and
+$h=a-d_X(z,\cdot)$. On compact subannuli of $0<d_{X_i}(z_i,\cdot)<a$ the
+measure Laplacians of $h_i$ relative to $\mu_i$ have uniformly bounded
+total variation. Indeed their negative parts are bounded by
+$2\,\mu_i/d_{X_i}(z_i,\cdot)$ by distributional Laplacian comparison.
+Testing with a cutoff equal to one on the subannulus and supported in a
+slightly larger annulus bounds the positive parts as well, since $|\nabla
+h_i|=1$ almost everywhere. Here the measure Laplacian is defined by
+$\langle\Delta_{\mu_i} h_i,\phi\rangle =-\int\langle\nabla
+h_i,\nabla\phi\rangle\dd\mu_i$.
+
+Take any nonnegative Lipschitz test $\phi$ on $X$ with compact support in
+this open annulus about $z$. Use nonnegative uniformly bounded Lipschitz
+extensions $\phi_i$ to $X_i$ with uniformly bounded Lipschitz constants and
+supports in slightly larger subannuli. Such functions are obtained by
+Lipschitz extension in a common realization followed by a radial cutoff.
+Let $T_\eps$ be smooth with $T_\eps(0)=0$, $0\le T_\eps'\le1$, $T_\eps'=1$
+on $[-\eps,\eps]$ and $T_\eps'=0$ off $[-2\eps,2\eps]$. The inequality
+$|v|^2\ge |w|^2+2\langle w,v-w\rangle$ with $v=\nabla u_i$, $w=\nabla h_i$,
+multiplied by $T_\eps'(u_i-h_i)\in[0,1]$, gives by the chain rule and
+$|w|=1$ almost everywhere
+\begin{align*}
+ \int\phi_i\dd\xi_i
+ &\ge \int\phi_i T_\eps'(u_i-h_i)\dd\mu_i
+    +2\int\phi_i\langle\nabla h_i,\nabla T_\eps(u_i-h_i)\rangle\dd\mu_i\\
+ &\ge \int\phi_i T_\eps'(u_i-h_i)\dd\mu_i-C_\phi\eps .
+\end{align*}
+In the last line integrate by parts, using the total variation bound and
+$|T_\eps|\le2\eps$. Compactly supported Lipschitz tests are valid by
+uniform and $H^1$ approximation. First let $i\to\infty$ and then
+$\eps\downarrow0$. By dominated convergence the right side tends to
+$\int_{\{U=h\}}\phi\dd\mu$, which is at least the integral on $S\cap
+B(z,a)$. As $\mu(\{z\})=0$, this proves \eqref{eq:lower}.
+
+\emph{Equality and local constancy.}
+Combining the estimates yields
+\[
+ \mu(S\cap B(z,a))\le\xi(X)\le\sigma(B(z,a))
+ \le\mu(S\cap B(z,a)).
+\]
+Thus $\xi=\mu|_{S\cap B(z,a)}$. In particular $\xi$ gives no mass to
+$X\setminus S$. Let $B(x,4r)$ have closure disjoint from $S$ and take
+$x_i'\to x$. The energies on $B(x_i',3r)$ tend to zero by local weak
+convergence, using a slightly larger closed ball.
+Inequality~\eqref{eq:poincare} and Cauchy--Schwarz then show that the
+integrals of $|u_i(v)-u_i(w)|$ over $B(x_i',r)^2$ with respect to
+$\mu_i\otimes\mu_i$ tend to zero. It follows that $U$ is constant on
+$B(x,r)$ by full support and continuity.
+
+This conclusion holds on the same ball for every $z\in S$ and $a>0$, since
+any further subsequence used to obtain $\xi$ retains the same limit $F$. In
+particular take $z$ with $F(z)=F(x)$ and any $a>0$. The function $U$ takes
+its maximum $a$ at $x$, so its constancy on
+the ball implies $F=F(x)$ there.
+\end{proof}
+
+\subsection{The cut point}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:rigidity}]
+By \eqref{eq:losslimit} and Proposition~\ref{prop:survival}, the point
+$x_*$ is outside $S$. Let $U_*$ be its component in $X\setminus S$. This is
+open since $X$ is geodesic. Its boundary is nonempty by connectedness and
+is contained in $S$. By Lemma~\ref{lem:flat}, $F$ is constant on $U_*$,
+hence also on its boundary. Injectivity on $S$ implies $\partial U_*=\{o\}$
+for one point $o$. Since $S$ is unbounded, $o$ separates $X$.
+
+The spaces $(X_i,\mu_i)$ have nonnegative Ricci curvature in the
+$\mathrm{RCD}(0,3)$ sense. Multiplying the Riemannian volume by a positive
+constant preserves this condition. By stability under pointed measured
+convergence, $(X,\mu)$ is also $\mathrm{RCD}(0,3)$ \cite[Theorem
+2.7]{MoNa}, \cite[\S2]{KM}. Indeed, to use the normalization of
+\cite{MoNa}, divide $\mu_i$ by $\int (1-d_{X_i}(p_i,\cdot))_+\dd\mu_i$.
+These factors converge to the corresponding strictly positive integral on
+$X$. The reduced and unreduced curvature-dimension conditions agree at
+curvature zero, and collapse is allowed. Deng's theorem \cite[Theorem
+1.3]{Deng} gives nonbranching for \emph{all} geodesics in $X$. Thus two
+unit speed minimizing geodesics that agree on an initial interval of
+positive length agree on their common domain.
+
+There cannot be three components of $X\setminus\{o\}$. Otherwise take a
+segment from one component to $o$ and continue it to two points at equal
+small distance from $o$ in the other two components. Both continuations
+minimize, since any path between the respective components passes through
+$o$. This contradicts nonbranching. Likewise, in either of the two
+components there is at most one point at each fixed distance from $o$, by
+preceding two possible such segments by a common segment from the other
+component. Each component together with $o$ is therefore isometric by
+radial distance to an interval. Indeed a minimizing segment from $o$ to a
+more distant point contains every intermediate radial point of its
+component. Across components the distances add.
+
+It follows that $X$ is isometric to an unbounded closed interval in $\R$.
+By Lemma~\ref{lem:scales} it can only be a half-line based at its endpoint.
+But $S$ contains that endpoint and is connected and unbounded, being
+isometric to $Y$. Consequently $S=X$, a contradiction.
+
+Thus $F_{0,t}$ is onto for all sufficiently small $t$ in the remaining case
+as well. The backward continuation argument in Section~\ref{sub:restart}
+now proves the theorem for the full interval.
+\end{proof}
+
+\section{Complete existence from Lai's spacetime}\label{sec:existence}
+
+It remains to verify that the rigidity theorem applies to Lai's generalized
+singular Ricci flow. We isolate the required inputs.
+
+\begin{proposition}[Lai]\label{prop:ambient}
+Let $N_0$ be a complete, connected, orientable three-manifold with
+nonnegative Ricci curvature, and let the spacetime be obtained as in
+\cite[Theorem 7.14]{Lai} from closed orientable approximations. On every
+compact interval $[0,b]$ in the lifetime of a worldline $p(t)$ from $N_0$,
+the component $N_t$ containing $p(t)$ is complete and has nonnegative Ricci
+curvature for every $t\in[0,b]$.
+\end{proposition}
+
+The Ricci assertion is \cite[Lemma 8.2]{Lai}. Completeness of the component
+is established in the proof of \cite[Theorem 8.4]{Lai}, before restricting
+to the worldlines from time zero. See Appendix~\ref{app:ambient} for a
+proof using a complete auxiliary metric and a spatial argument at a neck.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If necessary take the connected orientation double cover of $M$ with the
+pullback metric. Write $N_0$ for the resulting orientable manifold, taking
+$N_0=M$ in the orientable case. Apply Lai's existence theorem for
+generalized singular Ricci flows \cite[Theorems 1.1, 7.12 and 7.14]{Lai} to
+$N_0$. In the cover case choose the equivariant construction, so the deck
+involution extends to a spacetime isometry. It commutes with transport on
+worldlines from $N_0$. Indeed these are the inward unit normal geodesics of
+the spacetime metric $d\mathfrak t^2+g$, as seen in local worldline
+coordinates. An isometry extending the deck involution preserves the inward
+unit normal and hence these parametrized geodesics. The closed
+approximations may be obtained by extending over a collar and doubling
+compact exhaustions as in \cite[proof of Theorem 7.12]{Lai}.
+
+Fix an initial point and let $[0,T)$ be the maximal lifetime of its
+worldline $p(t)$. By Proposition~\ref{prop:ambient}, on every $[0,b]$ with
+$b<T$ the components along $p$ satisfy the hypotheses of
+Theorem~\ref{thm:rigidity}. We therefore have diffeomorphisms
+$F_{0,t}:N_0\to N_t$ for $0\le t<T$. The metrics $F_{0,t}^*g_t$ form a
+smooth complete Ricci flow with nonnegative Ricci curvature starting from
+the given metric on $N_0$. In the cover case they are invariant under the
+fixed deck involution. Their quotients are smooth and complete, since the
+covering is Riemannian at each time.
+
+All worldlines from $N_0$ have the same lifetime. If another survived past
+$T$, we could take it as marker in Proposition~\ref{prop:ambient} and
+Theorem~\ref{thm:rigidity} on a longer compact interval starting at zero.
+This would continue $p$ past $T$. For finite $T$, forward zero-completeness
+\cite[Definitions 2.10 and 7.2(3)]{Lai} implies that along each such
+worldline $\limsup_{t\uparrow T}R=\infty$. Indeed an upper bound on $R$
+along a worldline would bound its curvature scale $(\max\{R,0\})^{-1/2}$
+away from zero. The worldline would have a limit at time $T$ and hence a
+continuation by smoothness. Since the covering projection is a local
+isometry, the same alternative holds on $M$.
+\end{proof}
+
+In fact the entire generalized singular flow used above consists of these
+initial worldlines. By \cite[Definition 7.2(4)]{Lai}, any point can be
+reached from the initial slice by a finite sequence of forward worldline
+segments and moves within connected spatial components. Each move from an
+initial worldline at time $t<T$ stays in $N_t$ and thus reaches another
+initial worldline. If $T<\infty$, no such segment can reach time $T$.
+
+\appendix
+\section{Localization and the geometry of Lai's spacetime}\label{app:ambient}
+
+We prove Lemma~\ref{lem:localize} and then Proposition~\ref{prop:ambient}.
+For preservation we adapt the pinching method of Chen, Xu and Zhang
+\cite{CXZ} and Lai \cite{Lai}. The completeness argument uses only spatial
+information and specifies where volume comparison becomes available.
+
+\subsection{A complete auxiliary distance}
+\begin{proof}[Proof of Lemma~\ref{lem:localize}]
+Write $D_f(x,t)=d_{f^2g_t}(p(t),x)$. Then $D_f$ is continuous on the marked
+spacetime and each set $\{D_f\le A,\ 0\le t\le b\}$ is compact. Indeed the
+first-exit argument for \eqref{eq:tube} applies to $f^2g_t$. It uses only
+completeness for this family and the short-time transport of compact paths.
+In particular it does not require global
+forward survival or completeness of $g_t$.
+
+There are constants $C,D_0$ such that whenever $D_f>D_0$ there is a smooth
+spacetime upper support $\widetilde D_f$ with
+\begin{equation}\label{eq:auxD}
+ \mathcal L\widetilde D_f\ge-C,\qquad |\nabla\widetilde D_f|=f
+\end{equation}
+at the point of contact. To prove this, join the marker to the point by an
+auxiliary minimizing segment $\gamma$, parametrized by ordinary arclength
+on $[0,\ell]$, and set $T=\dot\gamma$. There is a fixed $a>0$ on which its
+initial portion lies in a common compact set. In fact the compact marked
+worldline has relatively compact flow boxes in which the ordinary metrics
+are uniformly comparable with coordinate metrics, giving a uniform
+first-exit length. If $\ell<a$ then $D_f$ is bounded by the corresponding
+bound on $f$ times $a$, so we may assume $\ell\ge a$.
+
+Choose a $g_t$-parallel orthonormal frame $E_1,E_2,E_3$ along $\gamma$ and
+write $\zeta(s)=\min\{s/a,1\}$. Vary the endpoint by exponential
+coordinates at time $t$, using along the curve the exponential of the same
+linear combination of the fields $\zeta E_i$. Transport these varied curves
+for nearby times by the time field. This is possible on a common
+neighborhood by compactness of the chosen curve. Their weighted lengths
+give the smooth upper support, as the integral splits into two smooth
+parameter integrals at the fixed break $s=a$. Stationarity for weighted
+length gives $\nabla_T(fT)=\nabla f$, so the first variation consists only
+of the endpoint term and the ordinary gradient is $fT$ at the endpoint.
+Direct differentiation at contact gives
+\begin{align*}
+ \partial_t\widetilde D_f
+ &=\int_0^\ell\big(\partial_t f-f\Ric(T,T)\big)\dd s,\\
+ \Delta\widetilde D_f
+ &=\int_0^\ell\left[
+ \zeta^2\big(\Delta f-f\Ric(T,T)\big)+2\zeta\zeta'\,df(T)
+       +2(\zeta')^2 f\right]\dd s .
+\end{align*}
+Indeed for the variation by $\zeta E_i$, the first variation of the
+ordinary speed is $\zeta'\langle E_i,T\rangle$, and the second is
+\[
+ (\zeta')^2(1-\langle E_i,T\rangle^2)
+       -\zeta^2\langle\mathrm{Rm}(E_i,T)T,E_i\rangle .
+\]
+For the variation vector $V$ and the path parameter field $Y$ of the
+variation, $\nabla_V V=0$, while $\nabla_V Y=\nabla_Y V=\zeta'E_i$ along
+the central path and $\nabla_V\nabla_V Y=\mathrm{Rm}(V,Y)V$. These
+identities give the displayed speed derivative. The second variation of the
+factor $f$ is $\zeta^2\nabla^2 f(E_i,E_i)$. Summing the product rule proves
+the formula even though $\gamma$ need not be an ordinary geodesic. On
+$[a,\ell]$ the difference of the integrands is $\mathcal L f\ge0$. The
+initial portion costs a bounded amount by
+compactness. This proves \eqref{eq:auxD}.
+
+Let $\chi$ be smooth and nonincreasing, equal to one up to $1/2$, zero on
+$[1,\infty)$, with $|\chi''|+(\chi')^2/\chi$ bounded where positive. A
+square of a smooth cutoff suffices. For $A$ large set
+$\psi=\chi((D_f+Ct)/A)$ with $C$ from \eqref{eq:auxD}. The function $\psi
+G$ has compact support in the marked spacetime. If its minimum over $[0,b]$
+is negative, the minimum occurs at a positive time. At that point $\psi>0$
+and $G<0$. Replace $D_f$ and $G$ by their respective upper supports, taking
+the neighborhood small enough that the support for $G$ is negative. Where
+$D_f\le D_0$ the cutoff is locally constant for $A$ large. Because $G<0$
+and $\chi$ is nonincreasing, the resulting product is an upper support for
+$\psi G$ and still has a minimum there. Suppressing tildes, \eqref{eq:auxD}
+gives on the transition region at contact,
+using the bound on $f$ where $G<0$,
+\[
+ \mathcal L\psi+2|\nabla\psi|^2/\psi
+ =\frac{\chi'}A(\mathcal L D_f+C)
+ +\left(-\chi''+\frac{2(\chi')^2}{\chi}\right)\frac{f^2}{A^2}
+ \le C_1/A^2 .
+\]
+The same bound holds where the cutoff is constant. Using the vanishing
+spatial gradient of the product and the left
+time derivative at the minimum, we get
+\[
+ 0\ge\mathcal L(\psi G)
+  \ge c\psi G^2+
+       G\big(\mathcal L\psi+2|\nabla\psi|^2/\psi\big)
+  \ge c\psi G^2-C_1|G|/A^2 .
+\]
+Thus $\psi G\ge-C_2/A^2$ throughout. Letting
+$A\to\infty$ completes the proof.
+\end{proof}
+
+\subsection{Geometry of the approximating flows}\label{sub:inputs}
+On the closed orientable approximations take the singular flows of Kleiner
+and Lott \cite[Corollary 1.7]{KL}, undoing normalization \cite[Corollary
+1.4]{BK}. Their spacetimes are orientable \cite[p.~13]{KL}. Indeed by
+\cite[Corollary 7.13(2) at $T=0$]{KL} every loop is homotopic into the
+initial slice, along which the spacetime tangent bundle is orientable. By
+partial convergence \cite[Definition 7.8 and Theorem 7.14]{Lai}, every loop
+in Lai's generalized singular flow has a neighborhood embedding in such a
+spacetime. Hence the limit and its cooriented slices are orientable, as
+required in \cite[\S4.1, Lemmas 8.1 and 8.2]{BK}. This argument is
+independent of Theorem~\ref{thm:rigidity}. The model ball in
+\cite[Definition 2.14]{Lai} embeds in a slice and so is orientable. If
+necessary take the orientation cover of the model. It is still a
+$\kappa$-solution since balls project onto balls by path lifting, and over
+the model ball the cover is trivial.
+
+Choose a worldline $p(t)$ from the initial slice and $b>0$ strictly within
+its lifetime. Use the components $N_t$ containing $p(t)$ and set
+$r=d_t(p(t),\cdot)$, $\rho=(\max\{R,0\})^{-1/2}$ with value $+\infty$ for
+$R\le0$. On sufficiently precise canonical neighborhoods the scale of
+\cite[Lemma 6.3]{BK} is $\sqrt3\,\rho$. To use that normalization replace
+the model $h(t)$ of \cite[Definition 2.14]{Lai} by $h(3t)/3$, taking the
+original approximation sufficiently precise. We use the following
+properties in Lai's units.
+\begin{enumerate}
+\item A smooth curve of finite length on a slice along which
+$\inf\rho>0$ has a limit. This is the spatial part of zero-completeness
+\cite[Definitions 2.10 and 7.2(3)]{Lai}.
+\item At positive times, Hamilton--Ivey pinching gives $R\ge-3/t$.
+At each point there is $X>0$ such that every
+sectional curvature is at least $-X$ and
+\[
+ R\ge X(\log(tX)-3)
+\]
+by \cite[(2.4) and Definition 7.2(2)]{Lai}.
+\item For any fixed bound on $r$, the canonical neighborhood condition
+holds with any prescribed precision at sufficiently small $\rho$
+\cite[Definition 7.2(5)]{Lai}. In particular $|\nabla\rho|\le C$ there and
+the neck and cap alternatives of \cite[Lemmas 2.15 and 2.16]{Lai} apply.
+For any fixed sufficiently small $\delta>0$, a point $x$ of sufficiently
+small scale is the center of a $\delta$-neck, is in a closed component, or
+lies in a compact cap $V$ of diameter at most $C_\delta\rho(x)$ with
+\[
+ d(y_1,x)+d(x,y_2)\ge d(y_1,y_2)+100\rho(x)
+       \quad(y_1,y_2\in\partial V).
+\]
+A neck at $x$, in units of $\rho(x)$, has a chart centered at $x$
+arbitrarily close in $C^2$ to the round cylinder of scalar curvature one as
+$\delta\downarrow0$, containing the slab
+$[-1/(2\delta),1/(2\delta)]\times\sph^2$
+\cite[Definitions 2.12 and 2.13]{Lai}.
+\end{enumerate}
+
+\subsection{The marked components}
+\begin{proof}[Proof of Proposition~\ref{prop:ambient}]
+We first prove that $\Ric\ge0$ is preserved. To construct the auxiliary
+metric of Lemma~\ref{lem:localize}, set
+\[
+ f=1+3t+t^2 R .
+\]
+The pinching and scalar evolution give
+\begin{equation}\label{eq:auxweight}
+ f\ge1,\qquad
+ \mathcal L f=3+2tR+2t^2|\Ric|^2
+ \ge 3+2tR+\tfrac23t^2R^2\ge\tfrac32.
+\end{equation}
+Each $f^2g_t$ is complete. This is immediate initially. At $t>0$ a unit
+speed geodesic for the auxiliary metric escaping at a finite parameter
+would have finite $g_t$-length. In $g_t$-arclength $s$, with endpoint
+parameter $s_*$, it would have $\inf\rho=0$ by item 1. Its $r$ is bounded
+by its initial distance plus its finite length. By item 3, truncating
+$\rho$ from above at a sufficiently small fixed constant gives a Lipschitz
+function along the curve. Thus $\rho\to0$ and $\rho\le C(s_*-s)$ near its
+end. The integral of $f$ in $g_t$-arclength would diverge, a contradiction.
+
+For integers $m\ge0$ put $G_m=R+m\lambda_1$, where
+$\lambda_1\le\lambda_2\le\lambda_3$ are the Ricci eigenvalues. We show
+$G_m\ge0$ by induction. At points with $G_m<0$ there is a smooth upper
+support $\widetilde G_m$ satisfying at contact
+\begin{equation}\label{eq:induction}
+ \mathcal L\widetilde G_m\ge \tfrac23 G_m^2 .
+\end{equation}
+For $m=0$ this is scalar evolution. For $m\ge1$, assuming $G_{m-1}\ge0$,
+write $x=-\lambda_1>0$ and $y=\lambda_2+\lambda_3$. Then $y\ge mx$ and
+$-x\le G_m<0$. Using the local unit extension giving
+\eqref{eq:eigenreaction}, the reaction is
+\[
+ 2\sum_{j=1}^3\lambda_j^2
+   +m\big[-xy+(\lambda_2-\lambda_3)^2\big]
+ \ge 2x^2+y(y-mx)\ge 2G_m^2.
+\]
+Also $f\le C_{m,b}$ wherever $G_m<0$. This is immediate when $R\le0$. If
+$R>0$ then $R<-m\lambda_1\le2mX$ by item 2, so $tX\le e^{2m+3}$ and
+$tR\le2m e^{2m+3}$.
+
+All the hypotheses of Lemma~\ref{lem:localize} are satisfied with $G=G_m$
+since the initial Ricci tensor is nonnegative. This proves the induction,
+including its base case. Letting $m\to\infty$ then gives $\Ric\ge0$.
+
+\medskip
+\noindent\emph{Completeness for the ordinary metric.}
+Fix a positive time, let $P=N_t$ and write $p=p(t)$. Suppose that $P$ is
+incomplete. Let $D$ be the supremum of radii for which the closed ball at
+$p$ is compact. Then $0<D<\infty$ by Hopf--Rinow. There is a unit speed
+minimizing geodesic $\gamma:[0,D)\to P$ from $p$ with a missing endpoint in
+the metric completion. Indeed take points outside the successive sets of a
+compact exhaustion with distances at most $D+1/j$, and join them to $p$ by
+paths of length at most $D+2/j$. By compactness on each smaller closed
+ball, an arclength parametrized subsequence converges on compact
+subintervals. To see that the limit minimizes, denote the final points by
+$q_j$. For every $a<D$ the closed $a$-ball is compact, so $d(p,q_j)\to D$.
+At each parameter $s<D$ the distance from $p$ along the $j$-th path lies
+between $d(p,q_j)-(D+2/j-s)$ and $s$. The limit therefore has radial
+distance $s$ and is $1$-Lipschitz, hence is a unit speed minimizing
+geodesic. If it ended in $P$, a small precompact neighborhood of its
+endpoint would trap the final points of the paths by the length bound.
+
+Set $\lambda(s)=\rho(\gamma(s))$. By zero-completeness $\inf\lambda=0$.
+Truncation from above at a sufficiently small fixed positive constant makes
+$\lambda$ Lipschitz by the gradient estimate. Hence $\lambda(s)\to0$ as
+$s\uparrow D$. For every sufficiently small $\delta$, every point of a
+sufficiently late tail is the center of a $\delta$-neck. In fact the closed
+case is excluded by incompleteness. A cap could not contain $p$ for late
+$s$ because its diameter tends to zero. The geodesic must leave the cap
+after entering it, since its missing endpoint prevents a tail from lying in
+a compact set. The two boundary crossings contradict the displayed strict
+excess. In the neck a first-exit argument traps the ball of radius
+$\lambda(s)/(4\delta)$ in a compact subcylinder. Thus
+$\lambda(s)/(4\delta)\le D-s$. Allowing arbitrary $\delta$ gives
+\begin{equation}\label{eq:thin}
+ \lambda(s)=o(D-s).
+\end{equation}
+
+\medskip
+\noindent\emph{Minimizers near the missing endpoint.}
+We show that from all sufficiently late $x=\gamma(s)$, minimizing segments
+exist to every point in a ball of \emph{fixed} radius about $x$. First note
+that for late $s$ and $d(q,\gamma(s))\le10\lambda(s)$ there is $s'$ such
+that
+\begin{equation}\label{eq:recapture}
+ |s'-s|\le40\lambda(s),\qquad
+ d(q,\gamma(s'))\le5\lambda(s),\qquad
+ 0.9\lambda(s)\le\lambda(s')\le1.1\lambda(s).
+\end{equation}
+The final comparison holds for every $s'$ in the indicated range. To see
+this, take the neck so precise that the slab of axial coordinates
+$[-200,200]$ is available, lengths differ from cylindrical lengths by a
+factor at most $1.01$ in either direction, and the scalar curvature gives
+the stated comparison. Use units of $\lambda(s)$. The geodesic from
+parameter $s-40\lambda(s)$ to $s+40\lambda(s)$ stays in this slab by first
+exit. Its endpoints have axial coordinates of absolute value at most $41$
+and are distance $80$ apart. Since paths going axially and then within a
+spherical slice have length at most $1.01$ times the axial difference plus
+$5$, the coordinates have opposite signs and absolute value greater than
+$30$. Also $q$ lies in the slab with axial coordinate of absolute value at
+most $11$. Some point of the segment has that same coordinate. The
+spherical slice diameter bound gives \eqref{eq:recapture}.
+
+Take $s_0$ late enough for these conclusions and for
+$\lambda(s)\le(D-s)/10^4$ when $s\ge s_0$. Write $T_*=D-s_0$ and
+\[
+ E=\bigcup_{s_0\le s<D} B(\gamma(s),10\lambda(s)).
+\]
+Here $r(q)=d(p,q)$. Since $10\lambda(s)<D-s$, this open set lies in
+$\{r<D\}$ and has relatively closed intersection with $\{r>s_0+T_*/3\}$.
+Indeed for a convergent sequence from $E$ with limit $q$ in this region,
+the corresponding parameters cannot tend to $D$ since the endpoint is
+missing. Passing to a subsequence gives $d(q,\gamma(s))\le10\lambda(s)$ for
+some $s_0\le s<D$. In \eqref{eq:recapture} we have $s'\ge s_0$ because
+$r(q)>s_0+T_*/3$ and $|s'-r(q)|\le50\lambda(s)$. Thus $q\in E$. Moreover
+each slice $E\cap\{r=a\}$ with $s_0+T_*/3<a<D$ has diameter at most
+$46\lambda(a)$. Indeed a point in it belongs to a defining ball with
+$|s-a|\le10\lambda(s)$, hence is within
+$20\lambda(s)\le23\lambda(a)$ of $\gamma(a)$.
+
+For $s>D-T_*/8$ put $x=\gamma(s)$ and $r_*=T_*/4$. Any path from $x$ of
+length less than $r_*$ stays in the above outer region, hence in $E$ by
+relative closedness and openness there. Take $q\in B(x,r_*)$ and
+$\max\{r(x),r(q)\}<a<D$. An almost minimizing sequence from $x$ to $q$
+eventually stays in the closed ball about $p$ of radius $(a+D)/2$.
+Otherwise a path reaching that radius would have an excursion between two
+crossings of $r=a$ of length at least $D-a$. Its endpoints could be joined
+by a path of length less than $50\lambda(a)<(D-a)/2$, contradicting almost
+minimality. Compactness of the indicated closed ball and passage to a limit
+now give the desired minimizing segment.
+
+\medskip
+\noindent\emph{Volume comparison.}
+We can now use Bishop--Gromov comparison at $x$ up to $r_*$, although the
+ambient metric was assumed incomplete. In detail, integrate the polar
+Jacobian over the vectors of length less than $r_*$ on which the
+exponential map is defined and radial distance equals length. This Borel
+set is star-shaped and covers the ball under the exponential map. Multiple
+minimizing segments end in the null set of nondifferentiability of the
+distance. Indeed differentiability forces the terminal tangent of each
+minimizing segment to equal the gradient, so uniqueness follows from the
+geodesic equation. The area formula, applied by exhaustion of the open
+exponential domain, thus computes ball volumes, and the radial density
+divided by the squared radius is nonincreasing on the minimizing interval
+by Ricci comparison, extended by zero afterwards.
+
+For all late $s$, $B(x,r_*)$ contains the fixed positive-volume ball
+$B(\gamma(D-r_*/4),r_*/8)$. We obtain a common positive lower bound for the
+volume ratios of all smaller balls at $x$. But for each small $\delta$ and
+all sufficiently late $s$, the neck traps $B(x,\lambda(s)/(4\delta))$ in a
+subcylinder of volume at most $C\lambda(s)^3/\delta$ with $C$ numerical. By
+\eqref{eq:thin} this radius is less than $r_*$, and the volume ratio is at
+most $C'\delta^2$. Taking $\delta$ small proves the contradiction and
+establishes completeness of the marked component.
+\end{proof}
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2pt}
+
+\bibitem{AC}
+B. Andrews and J. Clutterbuck,
+\emph{Sharp modulus of continuity for parabolic equations on manifolds
+and lower bounds for the first eigenvalue},
+Anal. PDE \textbf{6} (2013), 1013--1024.
+\arxiv{1204.5079v1}.
+
+\bibitem{BK}
+R. H. Bamler and B. Kleiner,
+\emph{Uniqueness and stability of Ricci flow through singularities},
+Acta Math. \textbf{228} (2022), 1--215.
+\arxiv{1709.04122v2}.
+
+\bibitem{BC}
+P. B\'erard and P. Castillon,
+\emph{Inverse spectral positivity for surfaces},
+Rev. Mat. Iberoam. \textbf{30} (2014), 1237--1264.
+\arxiv{1111.5928v4}.
+
+\bibitem{CRW}
+E. Cabezas-Rivas and B. Wilking,
+\emph{How to produce a Ricci flow via Cheeger--Gromoll exhaustion},
+J. Eur. Math. Soc. \textbf{17} (2015), 3153--3194.
+\arxiv{1107.0606v3}.
+
+\bibitem{Can}
+R. Caniato,
+\emph{Topology, Morse index, and area of minimal surfaces in
+three-manifolds}, preprint (2026).
+\arxiv{2609.32001v2}.
+
+\bibitem{CLL}
+P.-Y. Chan, M.-C. Lee and M. Li,
+\emph{Volume growth and integral curvature bound for non-negatively
+curved three-manifolds}, preprint (2026).
+\arxiv{2609.24096v1}.
+
+\bibitem{CM}
+A. Chau and A. Martens,
+\emph{Pseudolocality and completeness for nonnegative Ricci curvature
+limits of 3D singular Ricci flows},
+Math. Z. \textbf{307} (2024), Paper No.~63.
+\arxiv{2307.08088v2}.
+
+\bibitem{CC}
+J. Cheeger and T. H. Colding,
+\doi{10.2307/2118589}{\emph{Lower bounds on Ricci curvature and the
+almost rigidity of warped products}}, Ann. of Math. (2) \textbf{144}
+(1996), 189--237.
+
+\bibitem{CG}
+J. Cheeger and D. Gromoll,
+\doi{10.4310/jdg/1214430220}{\emph{The splitting theorem for manifolds
+of nonnegative Ricci curvature}}, J. Differential Geom. \textbf{6}
+(1971/72), 119--128.
+
+\bibitem{CXZ}
+B.-L. Chen, G. Xu and Z. Zhang,
+\emph{Local pinching estimates in 3-dim Ricci flow},
+Math. Res. Lett. \textbf{20} (2013), 845--855.
+\arxiv{1206.1814v2}.
+
+\bibitem{CXP}
+Z. Chen, G. Xu and S. Zhang,
+\emph{Integrals and rigidity on manifolds with nonnegative Ricci curvature},
+preprint (2026). \arxiv{2602.10393v1}.
+
+\bibitem{Cheng}
+H. Cheng,
+\emph{Unbounded normalized scalar curvature integrals in dimension four},
+preprint (2026). \arxiv{2609.10323v1}.
+
+\bibitem{ColMin}
+T. H. Colding and W. P. Minicozzi II,
+\emph{Width and finite extinction time of Ricci flow},
+Geom. Topol. \textbf{12} (2008), 2537--2586.
+\arxiv{0707.0108v1}.
+
+\bibitem{Deng}
+Q. Deng,
+\emph{H\"older continuity of tangent cones in $\mathrm{RCD}(K,N)$
+spaces and applications to nonbranching},
+Geom. Topol. \textbf{29} (2025), 1037--1114.
+\arxiv{2009.07956v2}.
+
+\bibitem{Gromov}
+M. Gromov,
+\doi{10.1007/s000390300004}{\emph{Isoperimetry of waists and concentration
+of maps}}, Geom. Funct. Anal. \textbf{13} (2003), 178--215.
+\doi{10.1007/s00039-009-0703-1}{Erratum}, ibid. \textbf{18} (2009), 1786.
+
+\bibitem{Guth}
+L. Guth,
+\emph{Minimax problems related to cup powers and Steenrod squares},
+Geom. Funct. Anal. \textbf{18} (2009), 1917--1987.
+\arxiv{math/0702066v2}.
+
+\bibitem{Ham}
+R. S. Hamilton,
+\doi{10.4310/jdg/1214436922}{\emph{Three-manifolds with positive
+Ricci curvature}},
+J. Differential Geom. \textbf{17} (1982), 255--306.
+
+\bibitem{HZ}
+T. Hao and J. Zhu,
+\emph{A counterexample to Yau's conjectured asymptotic scalar-curvature
+integral bound}, preprint (2026).
+\arxiv{2609.06533v1}.
+
+\bibitem{Hoch}
+R. Hochard,
+\emph{Short-time existence of the Ricci flow on complete, non-collapsed
+$3$-manifolds with Ricci curvature bounded from below}, preprint (2016).
+\arxiv{1603.08726v1}.
+
+\bibitem{HHL}
+X. Hu, Z. Huang and Y. Liu,
+\emph{Scalar curvature distribution, collapse and mixed tangent cones
+under lower Ricci bounds}, preprint (2026).
+\arxiv{2612.27162v1}.
+
+\bibitem{KM}
+V. Kapovitch and A. Mondino,
+\emph{On the topology and the boundary of $N$-dimensional
+$\mathrm{RCD}(K,N)$ spaces},
+Geom. Topol. \textbf{25} (2021), 445--495.
+\arxiv{1907.02614v3}.
+
+\bibitem{KL}
+B. Kleiner and J. Lott,
+\emph{Singular Ricci flows I},
+Acta Math. \textbf{219} (2017), 65--134.
+\arxiv{1408.2271v3}.
+
+\bibitem{Lai}
+Y. Lai,
+\emph{Producing 3D Ricci flows with nonnegative Ricci curvature via
+singular Ricci flows},
+Geom. Topol. \textbf{25} (2021), 3629--3690.
+\arxiv{2004.05291v2}.
+
+\bibitem{LT}
+M.-C. Lee and P. M. Topping,
+\emph{Three-manifolds with non-negatively pinched Ricci curvature},
+J. Differential Geom. \textbf{131} (2025), 633--651.
+\arxiv{2204.00504v3}.
+
+\bibitem{LMN}
+Y. Liokumovich, F. C. Marques and A. Neves,
+\emph{Weyl law for the volume spectrum},
+Ann. of Math. (2) \textbf{187} (2018), 933--961.
+\arxiv{1607.08721v2}.
+
+\bibitem{MMU}
+C. Mantegazza, G. Mascellani and G. Uraltsev,
+\emph{On the distributional Hessian of the distance function},
+Pacific J. Math. \textbf{270} (2014), 151--166.
+\arxiv{1303.1421v3}.
+
+\bibitem{MNupper}
+F. C. Marques and A. Neves,
+\emph{Existence of infinitely many minimal hypersurfaces in positive
+Ricci curvature}, Invent. Math. \textbf{209} (2017), 577--616.
+\arxiv{1311.6501v2}.
+
+\bibitem{MN}
+F. C. Marques and A. Neves,
+\emph{Morse index of multiplicity one min-max minimal hypersurfaces},
+Adv. Math. \textbf{378} (2021), Paper No.~107527.
+\arxiv{1803.04273v2}.
+
+\bibitem{MNS}
+F. C. Marques, A. Neves and A. Song,
+\emph{Equidistribution of minimal hypersurfaces for generic metrics},
+Invent. Math. \textbf{216} (2019), 421--443.
+\arxiv{1712.06238v2}.
+
+\bibitem{MT}
+A. D. McLeod and P. M. Topping,
+\emph{Pyramid Ricci flow in higher dimensions},
+Math. Z. \textbf{296} (2020), 511--523.
+\arxiv{1906.07292v2}.
+
+\bibitem{Milnor}
+J. Milnor,
+\doi{10.4310/jdg/1214501132}{\emph{A note on curvature and fundamental group}},
+J. Differential Geom. \textbf{2} (1968), 1--7.
+
+\bibitem{MoNa}
+A. Mondino and A. Naber,
+\emph{Structure theory of metric measure spaces with lower Ricci
+curvature bounds},
+J. Eur. Math. Soc. \textbf{21} (2019), 1809--1854.
+\arxiv{1405.2222v3}.
+
+\bibitem{MW}
+O. Munteanu and J. Wang,
+\doi{10.1090/tran/9744}{\emph{Sharp integral bound of scalar curvature
+on $3$-manifolds}},
+Trans. Amer. Math. Soc., published online (2026).
+\arxiv{2505.10520v1}.
+
+\bibitem{PeachThesis}
+L. T. Peachey,
+\href{https://wrap.warwick.ac.uk/id/eprint/179198/}{\emph{Geometric
+flows without boundary data at infinity}},
+Ph.D. thesis, University of Warwick (2022).
+
+\bibitem{PeachSpace}
+L. T. Peachey,
+\emph{Complete $(2+1)$-dimensional Ricci flow spacetimes},
+\arxiv{2211.11866v1} (2022) and \arxiv{2211.11866v2} (2026).
+
+\bibitem{Peach}
+L. T. Peachey,
+\emph{Complete Riemannian manifolds admitting no complete Ricci flow},
+preprint (2026). \arxiv{2612.26535v1}.
+
+\bibitem{Pet}
+A. M. Petrunin,
+\doi{10.1090/S1061-0022-09-01046-2}{\emph{An upper bound for the
+curvature integral}}, St. Petersburg Math. J. \textbf{20} (2009), 255--265.
+\href{https://anton-petrunin.github.io/papers/sc-bound/sc-bound-en.pdf}{Author's version}.
+
+\bibitem{Qin}
+Z. Qin,
+\emph{The noncollapsing Yau conjecture in dimension three},
+preprint (2026). \arxiv{2612.20438v1}.
+
+\bibitem{Sharp}
+B. Sharp,
+\emph{Compactness of minimal hypersurfaces with bounded index},
+J. Differential Geom. \textbf{106} (2017), 317--339.
+\arxiv{1501.02703v1}.
+
+\bibitem{Shi}
+W.-X. Shi,
+\doi{10.4310/jdg/1214443292}{\emph{Deforming the metric on complete
+Riemannian manifolds}},
+J. Differential Geom. \textbf{30} (1989), 223--301.
+
+\bibitem{ST}
+M. Simon and P. M. Topping,
+\emph{Local mollification of Riemannian metrics using Ricci flow,
+and Ricci limit spaces},
+Geom. Topol. \textbf{25} (2021), 913--948.
+\arxiv{1706.09490v2}.
+
+\bibitem{Stern}
+D. L. Stern,
+\emph{Scalar curvature and harmonic maps to $S^1$},
+J. Differential Geom. \textbf{122} (2022), 259--269.
+\arxiv{1908.09754v2}.
+
+\bibitem{Cusp}
+P. M. Topping,
+\emph{Uniqueness and nonuniqueness for Ricci flow on surfaces.
+Reverse cusp singularities},
+Int. Math. Res. Not. IMRN (2012), 2356--2376.
+\arxiv{1010.2795v1}.
+
+\bibitem{Top}
+P. M. Topping,
+\emph{Ricci flow and Ricci limit spaces},
+in \emph{Geometric Analysis}, Lecture Notes in Math.
+\textbf{2263}, Springer (2020), 79--112.
+\arxiv{1904.11375v2}.
+
+\bibitem{PIC}
+P. M. Topping,
+\doi{10.4310/SDG.241011021451}{\emph{Ricci flow and PIC1}},
+Surv. Differ. Geom. \textbf{27} (2022), 189--211.
+\arxiv{2309.00596v1}.
+
+\bibitem{White}
+B. White,
+\emph{On the bumpy metrics theorem for minimal submanifolds},
+Amer. J. Math. \textbf{139} (2017), 1149--1155.
+\arxiv{1503.01803v1}.
+
+\bibitem{XuGreen}
+G. Xu,
+\emph{Integral of scalar curvature on non-parabolic manifolds},
+J. Geom. Anal. \textbf{30} (2020), 901--909.
+\arxiv{1902.09038v1}.
+
+\bibitem{Xu}
+G. Xu,
+\emph{Integral of scalar curvature under volume collapse},
+preprint (2026). \arxiv{2609.10160v1}.
+
+\bibitem{XuNC}
+G. Xu,
+\emph{Integral of scalar curvature under volume non-collapse},
+preprint (2026). \arxiv{2612.20365v1}.
+
+\bibitem{Yau}
+S.-T. Yau,
+\doi{10.1512/iumj.1976.25.25051}{\emph{Some function-theoretic properties of
+complete Riemannian manifolds and their application to geometry}},
+Indiana Univ. Math. J. \textbf{25} (1976), 659--670.
+
+\bibitem{Zhou}
+X. Zhou,
+\emph{On the multiplicity one conjecture in min-max theory},
+Ann. of Math. (2) \textbf{192} (2020), 767--820.
+\arxiv{1901.01173v2}.
+
+\end{thebibliography}
+\end{document}
